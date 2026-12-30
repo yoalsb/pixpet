@@ -6,9 +6,9 @@ export const BEE_SPRITES: AnimalSpriteSet = {
   defaultCoat: 'honey',
   locomotion: 'flutter',
   interaction: 'flutter',
-  category: 'critters',
+  category: 'sky',
   speedMultiplier: 1.25,
-  hoverHeight: 32,
+  hoverHeight: 34,
   carryPivotY: 32,
   coats: {
     honey: {

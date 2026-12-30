@@ -6,8 +6,8 @@ export const FOX_SPRITES: AnimalSpriteSet = {
   defaultCoat: 'red',
   locomotion: 'prowl',
   interaction: 'zoomies',
-  category: 'wild',
-  speedMultiplier: 1.12,
+  category: 'forest',
+  speedMultiplier: 1.14,
   carryPivotY: 38,
   coats: {
     red: {

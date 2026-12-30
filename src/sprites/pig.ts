@@ -4,10 +4,10 @@ import type { AnimalSpriteSet } from '../types'
 export const PIG_SPRITES: AnimalSpriteSet = {
   id: 'pig',
   defaultCoat: 'pink',
-  locomotion: 'waddle',
+  locomotion: 'trot',
   interaction: 'spin',
   category: 'pets',
-  speedMultiplier: 0.9,
+  speedMultiplier: 0.92,
   carryPivotY: 36,
   coats: {
     pink: {

@@ -4,10 +4,11 @@ import type { AnimalSpriteSet } from '../types'
 export const AXOLOTL_SPRITES: AnimalSpriteSet = {
   id: 'axolotl',
   defaultCoat: 'pink',
-  locomotion: 'slither',
+  locomotion: 'float',
   interaction: 'splash',
   category: 'critters',
   speedMultiplier: 0.85,
+  hoverHeight: 16,
   carryPivotY: 32,
   coats: {
     pink: {

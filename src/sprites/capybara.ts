@@ -4,10 +4,10 @@ import type { AnimalSpriteSet } from '../types'
 export const CAPYBARA_SPRITES: AnimalSpriteSet = {
   id: 'capybara',
   defaultCoat: 'cocoa',
-  locomotion: 'waddle',
+  locomotion: 'prowl',
   interaction: 'affection',
   category: 'wild',
-  speedMultiplier: 0.72,
+  speedMultiplier: 0.68,
   carryPivotY: 36,
   coats: {
     cocoa: {

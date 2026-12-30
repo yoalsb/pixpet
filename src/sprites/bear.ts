@@ -6,8 +6,8 @@ export const BEAR_SPRITES: AnimalSpriteSet = {
   defaultCoat: 'grizzly',
   locomotion: 'plod',
   interaction: 'stomp',
-  category: 'wild',
-  speedMultiplier: 0.85,
+  category: 'forest',
+  speedMultiplier: 0.92,
   carryPivotY: 38,
   coats: {
     grizzly: {

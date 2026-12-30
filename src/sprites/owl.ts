@@ -6,9 +6,9 @@ export const OWL_SPRITES: AnimalSpriteSet = {
   defaultCoat: 'tawny',
   locomotion: 'flutter',
   interaction: 'musical',
-  category: 'birds',
+  category: 'sky',
   speedMultiplier: 1.0,
-  hoverHeight: 24,
+  hoverHeight: 26,
   carryPivotY: 36,
   coats: {
     tawny: {

@@ -57,20 +57,21 @@ pet.update({ animal: 'duck', coat: 'mallard' })
 pet.destroy()
 ```
 
-## Animals (31 Species · 10 Locomotions · 8 Interactions)
+## Animals (31 Species · 11 Locomotions · 8 Interactions)
 
 | Category | Animals (`locomotion · interaction`) |
 | --- | --- |
-| **Pets (7)** | `cat` (`prowl · affection`), `dog` (`trot · affection`), `bunny` (`hop · affection`), `hamster` (`trot · zoomies`), `pig` (`waddle · spin`), `sheep` (`waddle · affection`), `cow` (`plod · affection`) |
-| **Wild (12)** | `fox` (`prowl · zoomies`), `wolf` (`prowl · musical`), `bear` (`plod · stomp`), `panda` (`waddle · spin`), `capybara` (`waddle · affection`), `raccoon` (`prowl · zoomies`), `squirrel` (`hop · zoomies`), `hedgehog` (`waddle · hide`), `lion` (`prowl · stomp`), `tiger` (`prowl · stomp`), `elephant` (`plod · splash`), `koala` (`waddle · affection`) |
-| **Birds (5)** | `duck` (`waddle · musical`), `penguin` (`waddle · musical`), `chicken` (`waddle · musical`), `owl` (`flutter · musical`), `bat` (`flutter · flutter`) |
-| **Critters (7)** | `frog` (`leap · musical`), `bee` (`flutter · flutter`), `turtle` (`plod · hide`), `snake` (`slither · zoomies`), `crab` (`scuttle · hide`), `axolotl` (`slither · splash`), `octopus` (`float · splash`) |
+| **Pets (7)** | `cat` (`prowl · affection`), `dog` (`trot · affection`), `bunny` (`hop · affection`), `hamster` (`trot · zoomies`), `pig` (`trot · spin`), `sheep` (`trot · affection`), `cow` (`plod · affection`) |
+| **Forest (6)** | `fox` (`prowl · zoomies`), `wolf` (`prowl · musical`), `bear` (`plod · stomp`), `raccoon` (`trot · zoomies`), `squirrel` (`hop · zoomies`), `hedgehog` (`scuttle · hide`) |
+| **Wild (6)** | `lion` (`prowl · stomp`), `tiger` (`prowl · stomp`), `elephant` (`plod · splash`), `panda` (`plod · spin`), `koala` (`plod · affection`), `capybara` (`prowl · affection`) |
+| **Sky (6)** | `duck` (`waddle · musical`), `penguin` (`waddle · musical`), `chicken` (`strut · musical`), `owl` (`flutter · musical`), `bat` (`flutter · flutter`), `bee` (`flutter · flutter`) |
+| **Critters (6)** | `frog` (`leap · musical`), `turtle` (`plod · hide`), `snake` (`slither · zoomies`), `crab` (`scuttle · hide`), `axolotl` (`float · splash`), `octopus` (`float · splash`) |
 
 Each species comes with **3 distinct coat presets** (e.g. `cat`: `tux`, `cream`, `ginger`; `crab`: `coral`, `amber`, `blue`; `octopus`: `berry`, `ocean`, `mango`).
 
 ## Locomotion & Interactions
 
-- **10 locomotion styles**: `prowl`, `trot`, `waddle`, `hop`, `leap`, `plod` (dusty stomp), `flutter` (hovering wingbeats), `slither`, `scuttle` (rapid sideways scurry), and `float` (underwater drift with bubbles).
+- **11 locomotion styles**: `prowl`, `trot`, `waddle` (`duck` & `penguin` only), `strut` (`chicken` head-bob strut), `hop`, `leap`, `plod`, `flutter` (species-tuned wingbeats: slow glide `owl`, agile swoop `bat`, rapid buzz `bee`), `slither`, `scuttle`, and `float` (underwater swim with bubbles).
 - **8 tap interactions**: `affection` (hearts & sparkles), `musical` (`♪` notes), `zoomies` (turbo sprint dash), `hide` (shell/ball curl), `splash` (water droplets & bubbles), `flutter` (rising flap loop), `stomp` (heavy hop + impact burst), and `spin` (360° barrel roll).
 - **Hold & drag** (mouse or touch): lift the pet up with dangling limbs & velocity sway.
 - **Release**: species-aware gravity (flyers glide down, floaters drift, heavy animals thud with dust).

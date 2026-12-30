@@ -31,12 +31,13 @@ export type PetAnimal =
   | 'axolotl'
   | 'octopus'
 
-export type PetCategory = 'pets' | 'wild' | 'birds' | 'critters'
+export type PetCategory = 'pets' | 'forest' | 'wild' | 'sky' | 'critters'
 
 export type PetLocomotion =
   | 'prowl'
   | 'trot'
   | 'waddle'
+  | 'strut'
   | 'hop'
   | 'leap'
   | 'plod'

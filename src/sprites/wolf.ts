@@ -6,8 +6,8 @@ export const WOLF_SPRITES: AnimalSpriteSet = {
   defaultCoat: 'timber',
   locomotion: 'prowl',
   interaction: 'musical',
-  category: 'wild',
-  speedMultiplier: 1.12,
+  category: 'forest',
+  speedMultiplier: 1.14,
   carryPivotY: 38,
   coats: {
     timber: {

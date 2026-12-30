@@ -4,10 +4,10 @@ import type { AnimalSpriteSet } from '../types'
 export const SHEEP_SPRITES: AnimalSpriteSet = {
   id: 'sheep',
   defaultCoat: 'white',
-  locomotion: 'waddle',
+  locomotion: 'trot',
   interaction: 'affection',
   category: 'pets',
-  speedMultiplier: 0.85,
+  speedMultiplier: 0.82,
   carryPivotY: 36,
   coats: {
     white: {

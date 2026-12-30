@@ -6,8 +6,8 @@ export const PENGUIN_SPRITES: AnimalSpriteSet = {
   defaultCoat: 'emperor',
   locomotion: 'waddle',
   interaction: 'musical',
-  category: 'birds',
-  speedMultiplier: 0.85,
+  category: 'sky',
+  speedMultiplier: 0.92,
   carryPivotY: 36,
   coats: {
     emperor: {

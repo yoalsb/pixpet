@@ -7,7 +7,7 @@ export const TURTLE_SPRITES: AnimalSpriteSet = {
   locomotion: 'plod',
   interaction: 'hide',
   category: 'critters',
-  speedMultiplier: 0.56,
+  speedMultiplier: 0.45,
   carryPivotY: 32,
   coats: {
     forest: {

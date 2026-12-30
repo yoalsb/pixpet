@@ -6,8 +6,8 @@ export const SQUIRREL_SPRITES: AnimalSpriteSet = {
   defaultCoat: 'chestnut',
   locomotion: 'hop',
   interaction: 'zoomies',
-  category: 'wild',
-  speedMultiplier: 1.18,
+  category: 'forest',
+  speedMultiplier: 1.22,
   carryPivotY: 36,
   coats: {
     chestnut: {

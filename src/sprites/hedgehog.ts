@@ -4,10 +4,10 @@ import type { AnimalSpriteSet } from '../types'
 export const HEDGEHOG_SPRITES: AnimalSpriteSet = {
   id: 'hedgehog',
   defaultCoat: 'spiky',
-  locomotion: 'waddle',
+  locomotion: 'scuttle',
   interaction: 'hide',
-  category: 'wild',
-  speedMultiplier: 0.8,
+  category: 'forest',
+  speedMultiplier: 0.9,
   carryPivotY: 32,
   coats: {
     spiky: {

@@ -6,9 +6,9 @@ export const BAT_SPRITES: AnimalSpriteSet = {
   defaultCoat: 'plum',
   locomotion: 'flutter',
   interaction: 'flutter',
-  category: 'birds',
-  speedMultiplier: 1.15,
-  hoverHeight: 30,
+  category: 'sky',
+  speedMultiplier: 1.18,
+  hoverHeight: 32,
   carryPivotY: 34,
   coats: {
     plum: {

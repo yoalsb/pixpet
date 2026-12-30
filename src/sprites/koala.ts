@@ -4,10 +4,10 @@ import type { AnimalSpriteSet } from '../types'
 export const KOALA_SPRITES: AnimalSpriteSet = {
   id: 'koala',
   defaultCoat: 'eucalyptus',
-  locomotion: 'waddle',
+  locomotion: 'plod',
   interaction: 'affection',
   category: 'wild',
-  speedMultiplier: 0.68,
+  speedMultiplier: 0.65,
   carryPivotY: 36,
   coats: {
     eucalyptus: {

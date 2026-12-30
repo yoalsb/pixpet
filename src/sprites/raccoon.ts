@@ -4,10 +4,10 @@ import type { AnimalSpriteSet } from '../types'
 export const RACCOON_SPRITES: AnimalSpriteSet = {
   id: 'raccoon',
   defaultCoat: 'classic',
-  locomotion: 'prowl',
+  locomotion: 'trot',
   interaction: 'zoomies',
-  category: 'wild',
-  speedMultiplier: 1.08,
+  category: 'forest',
+  speedMultiplier: 1.0,
   carryPivotY: 38,
   coats: {
     classic: {

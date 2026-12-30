@@ -4,10 +4,10 @@ import type { AnimalSpriteSet } from '../types'
 export const PANDA_SPRITES: AnimalSpriteSet = {
   id: 'panda',
   defaultCoat: 'classic',
-  locomotion: 'waddle',
+  locomotion: 'plod',
   interaction: 'spin',
   category: 'wild',
-  speedMultiplier: 0.82,
+  speedMultiplier: 0.84,
   carryPivotY: 36,
   coats: {
     classic: {

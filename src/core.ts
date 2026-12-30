@@ -705,12 +705,19 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
         angle = s.dir * 0.04
         walkFrameRate = 9.5
       } else if (loco === 'waddle') {
-        s.x += s.dir * baseSpeed * 0.72 * dt
-        angle = Math.sin(s.movePhase * 6.5) * 0.11
-        jumpOffsetY = -Math.abs(Math.sin(s.movePhase * 6.5)) * 2.5
-        walkFrameRate = 6
+        s.x += s.dir * baseSpeed * 0.76 * dt
+        angle = Math.sin(s.movePhase * 6.8) * 0.12
+        jumpOffsetY = -Math.abs(Math.sin(s.movePhase * 6.8)) * 2.4
+        walkFrameRate = 6.2
+      } else if (loco === 'strut') {
+        // Chicken peck-and-bob strut: crisp steps with subtle forward nod
+        const step = Math.sin(s.movePhase * 8.5)
+        s.x += s.dir * baseSpeed * (0.7 + Math.max(0, step) * 0.55) * dt
+        jumpOffsetY = -Math.max(0, step) * 1.8
+        angle = s.dir * (step * 0.08 + 0.02)
+        walkFrameRate = 8.5
       } else if (loco === 'hop') {
-        const cycle = 0.78
+        const cycle = cfg.animal === 'squirrel' ? 0.62 : 0.78
         const u = (s.movePhase % cycle) / cycle
         const inAir = u >= 0.14 && u < 0.64
         if (u < 0.14) {
@@ -721,7 +728,7 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
         } else if (inAir) {
           const sub = (u - 0.14) / 0.5
           s.x += s.dir * baseSpeed * 1.9 * dt
-          jumpOffsetY = -Math.sin(sub * Math.PI) * 18
+          jumpOffsetY = -Math.sin(sub * Math.PI) * (cfg.animal === 'squirrel' ? 20 : 18)
           const st = Math.cos(sub * Math.PI)
           sx = 1 - Math.abs(st) * 0.08
           sy = 1 + Math.abs(st) * 0.1
@@ -764,23 +771,38 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
         }
         s.lastCycleAir = inAir
       } else if (loco === 'plod') {
-        s.x += s.dir * baseSpeed * 0.58 * dt
-        const stomp = Math.abs(Math.sin(s.movePhase * 3.8))
-        jumpOffsetY = -stomp * 2.2
-        sx = 1 + (1 - stomp) * 0.05
-        sy = 1 - (1 - stomp) * 0.05
-        walkFrameRate = 3.8
-        s.stepDustTimer += dt
-        if (s.stepDustTimer >= 0.85) {
-          s.stepDustTimer = 0
-          spawnParticles('dust', 1)
+        s.x += s.dir * baseSpeed * 0.78 * dt
+        const stomp = Math.abs(Math.sin(s.movePhase * 3.4))
+        jumpOffsetY = -stomp * 1.8
+        sx = 1 + (1 - stomp) * 0.04
+        sy = 1 - (1 - stomp) * 0.04
+        walkFrameRate = 3.4
+        if (cfg.animal === 'elephant' || cfg.animal === 'cow' || cfg.animal === 'bear') {
+          s.stepDustTimer += dt
+          if (s.stepDustTimer >= 1.35) {
+            s.stepDustTimer = 0
+            spawnParticles('dust', 1)
+          }
         }
       } else if (loco === 'flutter') {
-        s.x += s.dir * baseSpeed * 1.18 * dt
+        s.x += s.dir * baseSpeed * 1.15 * dt
         targetHover = baseHover
-        jumpOffsetY = -Math.sin(s.movePhase * 4.5) * 6.5
-        angle = s.dir * 0.07
-        walkFrameRate = 11
+        if (cfg.animal === 'bee') {
+          // Hyper buzzing hover
+          jumpOffsetY = -Math.sin(s.movePhase * 9.5) * 3.5 - Math.sin(s.movePhase * 22) * 1.2
+          angle = s.dir * 0.08
+          walkFrameRate = 18
+        } else if (cfg.animal === 'owl') {
+          // Silent steady glide
+          jumpOffsetY = -Math.sin(s.movePhase * 2.8) * 6.5
+          angle = s.dir * (Math.cos(s.movePhase * 2.8) * 0.05)
+          walkFrameRate = 5.5
+        } else {
+          // Bat agile swoop-flap
+          jumpOffsetY = -Math.sin(s.movePhase * 5.2) * 8
+          angle = s.dir * 0.09
+          walkFrameRate = 8.5
+        }
       } else if (loco === 'slither') {
         s.x += s.dir * baseSpeed * 0.88 * dt
         const wave = Math.sin(s.movePhase * 6)
@@ -789,10 +811,11 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
         angle = wave * 0.03
         walkFrameRate = 6.5
       } else if (loco === 'scuttle') {
-        s.x += s.dir * baseSpeed * 1.28 * dt
-        jumpOffsetY = -Math.abs(Math.sin(s.movePhase * 14)) * 2.2
-        angle = Math.sin(s.movePhase * 14) * 0.05
-        walkFrameRate = 12
+        const pace = cfg.animal === 'hedgehog' ? 1.0 : 1.22
+        s.x += s.dir * baseSpeed * pace * dt
+        jumpOffsetY = -Math.abs(Math.sin(s.movePhase * 13)) * 1.8
+        angle = Math.sin(s.movePhase * 13) * 0.045
+        walkFrameRate = cfg.animal === 'hedgehog' ? 11 : 13
       } else if (loco === 'float') {
         s.x += s.dir * baseSpeed * 0.72 * dt
         targetHover = baseHover
