@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pixpet demo</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background: #0b0b0b;
+        color: #f2f2f0;
+        font-family: system-ui, -apple-system, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .panel {
+        width: 100%;
+        max-width: 420px;
+        background: #141413;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 24px;
+      }
+      h1 { margin: 0; font-size: 28px; letter-spacing: -0.03em; }
+      p { margin: 8px 0 20px; color: #8c8c88; font-size: 14px; line-height: 1.5; }
+      .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+      button {
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #0b0b0b;
+        color: #f2f2f0;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+      button:hover { border-color: rgba(255, 255, 255, 0.3); }
+      button.primary { background: #f7c927; color: #0b0b0b; border-color: #f7c927; font-weight: 600; }
+      code {
+        display: block;
+        margin-top: 16px;
+        padding: 12px;
+        border-radius: 8px;
+        background: #0b0b0b;
+        font-size: 12px;
+        color: #d6d6d2;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      <h1>pixpet</h1>
+      <p>Tap a pet to pat, hold &amp; drag to lift and toss, double-click to jump.</p>
+      <div class="row">
+        <button id="spawnCat" class="primary">+ Cat</button>
+        <button id="spawnDuck">+ Duck</button>
+        <button id="petAll">Pet all</button>
+        <button id="jumpAll">Jump all</button>
+        <button id="sleepAll">Sleep</button>
+        <button id="clearAll">Clear</button>
+      </div>
+      <code>npm install pixpet</code>
+    </div>
+
+    <script type="module">
+      import { createPixPet } from '../dist/index.js'
+
+      const pets = [
+        createPixPet({ animal: 'cat', coat: 'tux', initialX: 0.18 }),
+        createPixPet({ animal: 'duck', coat: 'yellow', initialX: 0.68 }),
+      ]
+      const catCoats = ['tux', 'cream', 'ginger']
+      const duckCoats = ['yellow', 'white', 'mallard']
+
+      document.getElementById('spawnCat').onclick = () => {
+        pets.push(
+          createPixPet({
+            animal: 'cat',
+            coat: catCoats[Math.floor(Math.random() * catCoats.length)],
+            initialX: 0.1 + Math.random() * 0.75,
+          }),
+        )
+      }
+      document.getElementById('spawnDuck').onclick = () => {
+        pets.push(
+          createPixPet({
+            animal: 'duck',
+            coat: duckCoats[Math.floor(Math.random() * duckCoats.length)],
+            initialX: 0.1 + Math.random() * 0.75,
+          }),
+        )
+      }
+      document.getElementById('petAll').onclick = () => pets.forEach((p) => p.pet())
+      document.getElementById('jumpAll').onclick = () => pets.forEach((p) => p.jump())
+      document.getElementById('sleepAll').onclick = () => pets.forEach((p) => p.sleep())
+      document.getElementById('clearAll').onclick = () => {
+        while (pets.length) pets.pop().destroy()
+      }
+    </script>
+  </body>
+</html>

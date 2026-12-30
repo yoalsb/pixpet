@@ -1,0 +1,67 @@
+{
+  "name": "pixpet",
+  "version": "0.1.0",
+  "description": "Zero-dependency interactive pixel-art pet mascots for React and vanilla JS websites. Hold to lift, toss with gravity, tap to pet, auto-sleep.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alif Baha <alifbaha@apps.ipb.ac.id> (https://alifbaha.pages.dev)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yoalsb/pixpet.git"
+  },
+  "homepage": "https://github.com/yoalsb/pixpet#readme",
+  "keywords": [
+    "react",
+    "pet",
+    "mascot",
+    "pixel-art",
+    "vscode-pets",
+    "oneko",
+    "canvas",
+    "interactive",
+    "easter-egg",
+    "typescript",
+    "zero-dependency"
+  ],
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.0"
+  }
+}
