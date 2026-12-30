@@ -62,7 +62,7 @@ pet.destroy()
 | Category | Animals (`locomotion · interaction`) |
 | --- | --- |
 | **Pets (7)** | `cat` (`prowl · affection`), `dog` (`trot · affection`), `bunny` (`hop · affection`), `hamster` (`trot · zoomies`), `pig` (`trot · spin`), `sheep` (`trot · affection`), `cow` (`plod · affection`) |
-| **Forest (6)** | `fox` (`prowl · zoomies`), `wolf` (`prowl · musical`), `bear` (`plod · stomp`), `raccoon` (`trot · zoomies`), `squirrel` (`hop · zoomies`), `hedgehog` (`scuttle · hide`) |
+| **Forest (6)** | `fox` (`prowl · zoomies`), `wolf` (`prowl · musical`), `bear` (`plod · stomp`), `raccoon` (`prowl · zoomies`), `squirrel` (`hop · zoomies`), `hedgehog` (`scuttle · hide`) |
 | **Wild (6)** | `lion` (`prowl · stomp`), `tiger` (`prowl · stomp`), `elephant` (`plod · splash`), `panda` (`plod · spin`), `koala` (`plod · affection`), `capybara` (`prowl · affection`) |
 | **Sky (6)** | `duck` (`waddle · musical`), `penguin` (`waddle · musical`), `chicken` (`strut · musical`), `owl` (`flutter · musical`), `bat` (`flutter · flutter`), `bee` (`flutter · flutter`) |
 | **Critters (6)** | `frog` (`leap · musical`), `turtle` (`plod · hide`), `snake` (`slither · zoomies`), `crab` (`scuttle · hide`), `axolotl` (`float · splash`), `octopus` (`float · splash`) |

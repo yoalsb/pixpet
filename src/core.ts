@@ -592,7 +592,10 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
       const targetAngle = Math.max(-0.42, Math.min(0.42, -s.vx * 0.00085))
       s.swayAngle += (targetAngle - s.swayAngle) * (1 - Math.exp(-14 * dt))
       s.vx *= Math.exp(-8 * dt)
-      angle = s.swayAngle
+      const wiggle = Math.sin(now / 1000 * 9.5)
+      angle = s.swayAngle + wiggle * 0.045
+      sx = 0.96 - Math.abs(wiggle) * 0.02
+      sy = 1.04 + Math.abs(wiggle) * 0.02
       s.x = Math.max(0, Math.min(maxX, s.x))
       s.y = Math.max(0, Math.min(maxY, s.y))
       wrap.style.transform = `translate3d(${s.x.toFixed(1)}px, ${(-s.y).toFixed(1)}px, 0)`
@@ -734,27 +737,31 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
         angle = s.dir * (step * 0.08 + 0.02)
         walkFrameRate = 8.5
       } else if (loco === 'hop') {
-        const cycle = cfg.animal === 'squirrel' ? 0.62 : 0.78
+        const isSquirrel = cfg.animal === 'squirrel'
+        const cycle = isSquirrel ? 0.66 : 0.78
         const u = (s.movePhase % cycle) / cycle
-        const inAir = u >= 0.14 && u < 0.64
-        if (u < 0.14) {
-          const p = u / 0.14
-          sx = 1 + 0.12 * p
-          sy = 1 - 0.12 * p
+        const inAir = u >= 0.16 && u < 0.64
+        if (u < 0.16) {
+          const p = u / 0.16
+          sx = 1 + 0.14 * p
+          sy = 1 - 0.14 * p
+          angle = s.dir * 0.08 * p
           walkSpriteOverride = animalSet.sprites.sit
         } else if (inAir) {
-          const sub = (u - 0.14) / 0.5
-          s.x += s.dir * baseSpeed * 1.9 * dt
-          jumpOffsetY = -Math.sin(sub * Math.PI) * (cfg.animal === 'squirrel' ? 20 : 18)
-          const st = Math.cos(sub * Math.PI)
-          sx = 1 - Math.abs(st) * 0.08
-          sy = 1 + Math.abs(st) * 0.1
+          const sub = (u - 0.16) / 0.48
+          s.x += s.dir * baseSpeed * (isSquirrel ? 2.15 : 1.9) * dt
+          jumpOffsetY = -Math.sin(sub * Math.PI) * (isSquirrel ? 24 : 18)
+          const slope = Math.cos(sub * Math.PI) // +1 takeoff, 0 peak, -1 dive
+          angle = -s.dir * slope * (isSquirrel ? 0.18 : 0.1)
+          sx = 1 - Math.abs(slope) * 0.1
+          sy = 1 + Math.abs(slope) * 0.12
           walkSpriteOverride = animalSet.sprites.jump
-        } else if (u < 0.78) {
+        } else if (u < 0.8) {
           if (s.lastCycleAir) spawnParticles('dust', 2)
-          const p = (u - 0.64) / 0.14
-          sx = 1 + 0.1 * (1 - p)
-          sy = 1 - 0.1 * (1 - p)
+          const p = (u - 0.64) / 0.16
+          sx = 1 + 0.13 * (1 - p)
+          sy = 1 - 0.13 * (1 - p)
+          angle = s.dir * 0.06 * (1 - p)
           walkSpriteOverride = animalSet.sprites.sit
         } else {
           walkSpriteOverride = animalSet.sprites.sit
@@ -847,9 +854,13 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
           spawnParticles('bubble', 1)
         }
       } else {
-        // 'prowl': smooth stealthy glide
+        // 'prowl': smooth stealthy glide (subtle sneaky shuffle for raccoon)
         s.x += s.dir * baseSpeed * dt
-        if (speedMult > 1.05) {
+        if (cfg.animal === 'raccoon') {
+          jumpOffsetY = -Math.abs(Math.sin(s.movePhase * 6.4)) * 1.2
+          angle = Math.sin(s.movePhase * 6.4) * 0.03
+          walkFrameRate = 6.4
+        } else if (speedMult > 1.05) {
           jumpOffsetY = -Math.abs(Math.sin(s.movePhase * 8)) * 1.2
           walkFrameRate = 8
         }
