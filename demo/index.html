@@ -16,15 +16,15 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 20px 20px 104px;
+        padding: 24px 16px 118px;
       }
       .panel {
         width: 100%;
-        max-width: 480px;
+        max-width: 540px;
         background: #141413;
         border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 14px;
-        padding: 24px;
+        border-radius: 16px;
+        padding: 22px;
       }
       .top {
         display: flex;
@@ -46,7 +46,7 @@
       }
       h1 {
         margin: 0;
-        font-size: 24px;
+        font-size: 22px;
         font-weight: 600;
         letter-spacing: -0.03em;
       }
@@ -55,94 +55,221 @@
         font-size: 11px;
         color: #f7c927;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.06em;
       }
       p.desc {
-        margin: 10px 0 20px;
+        margin: 8px 0 18px;
         color: #8c8c88;
-        font-size: 13.5px;
-        line-height: 1.55;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .section {
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        padding-top: 16px;
+        margin-top: 16px;
+      }
+      .label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
       }
       .label {
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 11px;
-        color: #6b6b65;
+        font-size: 10.5px;
+        color: #787872;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
-        margin: 14px 0 8px;
+        letter-spacing: 0.07em;
       }
       .row {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 7px;
         align-items: center;
       }
-      button {
+      .builder-grid {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: center;
+        margin-top: 10px;
+      }
+      button, select {
         cursor: pointer;
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.11);
         background: #0b0b0b;
         color: #f2f2f0;
         border-radius: 8px;
-        min-height: 36px;
-        padding: 0 12px;
+        min-height: 34px;
+        padding: 0 11px;
         font-size: 12.5px;
         font-family: inherit;
         transition: border-color 0.15s, background 0.15s, color 0.15s;
       }
-      button:hover { border-color: rgba(255, 255, 255, 0.32); }
+      button:hover, select:hover { border-color: rgba(255, 255, 255, 0.28); }
       button.primary {
         background: #f7c927;
         color: #0b0b0b;
         border-color: #f7c927;
         font-weight: 600;
+        padding: 0 14px;
       }
+      button.primary:hover { opacity: 0.92; }
       button.active {
         border-color: #f7c927;
         color: #f7c927;
+        background: rgba(247, 201, 39, 0.08);
       }
-      input[type="color"] {
-        width: 36px;
-        height: 36px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 8px;
+      button.ghost {
+        background: transparent;
+        border-color: transparent;
+        color: #8c8c88;
+        min-height: 28px;
+        padding: 0 8px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+      }
+      button.ghost:hover { color: #f2f2f0; border-color: transparent; }
+      button.icon {
+        min-height: 30px;
+        min-width: 30px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        color: #a8a8a4;
+      }
+      button.icon.del:hover { color: #ff6b4a; border-color: rgba(255, 107, 74, 0.45); }
+      .color-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.11);
         background: #0b0b0b;
-        padding: 2px;
+        border-radius: 8px;
+        padding: 0 8px 0 4px;
+        height: 34px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        color: #a8a8a4;
         cursor: pointer;
       }
+      input[type="color"] {
+        width: 22px;
+        height: 22px;
+        border: 0;
+        border-radius: 5px;
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+      }
+      input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+      input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 5px; }
+      .scale-inline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        color: #a8a8a4;
+      }
       input[type="range"] {
+        width: 84px;
         accent-color: #f7c927;
         cursor: pointer;
       }
+      .roster {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 184px;
+        overflow-y: auto;
+        padding-right: 2px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+      }
+      .roster::-webkit-scrollbar, pre::-webkit-scrollbar { width: 6px; height: 6px; }
+      .roster::-webkit-scrollbar-track, pre::-webkit-scrollbar-track { background: transparent; }
+      .roster::-webkit-scrollbar-thumb, pre::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+      }
+      .pet-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        background: #0b0b0b;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 10px;
+        padding: 7px 9px;
+      }
+      .pet-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+      .pet-name {
+        font-size: 13px;
+        font-weight: 500;
+        text-transform: capitalize;
+        white-space: nowrap;
+      }
+      .pet-row select {
+        min-height: 30px;
+        font-size: 11.5px;
+        padding: 0 7px;
+        text-transform: capitalize;
+        background: #141413;
+      }
+      .pet-actions {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+      .empty {
+        text-align: center;
+        color: #6b6b65;
+        font-size: 12.5px;
+        padding: 14px;
+        border: 1px dashed rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+      }
       .code-wrap {
         position: relative;
-        margin-top: 18px;
       }
       pre {
         margin: 0;
-        padding: 14px 64px 14px 14px;
+        padding: 13px 62px 13px 14px;
         border-radius: 10px;
         background: #0b0b0b;
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.07);
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 12px;
-        line-height: 1.5;
+        font-size: 11.5px;
+        line-height: 1.55;
         color: #d6d6d2;
         overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
       }
       .copy-btn {
         position: absolute;
         top: 8px;
         right: 8px;
-        min-height: 28px;
-        padding: 0 10px;
+        min-height: 26px;
+        padding: 0 9px;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 10.5px;
+        font-size: 10px;
         text-transform: uppercase;
       }
       .links {
         display: flex;
         justify-content: space-between;
-        margin-top: 16px;
+        margin-top: 14px;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
         font-size: 11px;
         color: #6b6b65;
@@ -152,6 +279,11 @@
         text-decoration: none;
       }
       .links a:hover { color: #f2f2f0; }
+      @media (max-width: 480px) {
+        .panel { padding: 18px; }
+        .builder-grid { grid-template-columns: 1fr; }
+        .pet-row { flex-wrap: wrap; }
+      }
     </style>
   </head>
   <body>
@@ -165,38 +297,51 @@
       </div>
 
       <p class="desc">
-        Tap a pet to pat, hold &amp; drag to lift and toss with gravity, or double-click to jump.
+        Tap a pet to pat, hold &amp; drag to lift and toss, or double-click to jump. Customize each spawned pet individually below.
       </p>
 
-      <div class="label">Spawn</div>
-      <div class="row">
-        <button id="spawnCat" class="primary">+ Cat</button>
-        <button id="spawnDuck">+ Duck</button>
-        <button id="petAll">Pet all</button>
-        <button id="jumpAll">Jump all</button>
-        <button id="sleepAll">Sleep</button>
-        <button id="clearAll">Clear</button>
+      <!-- Add New Pet Composer -->
+      <div class="label-row">
+        <span class="label">Add Pet</span>
+        <span class="scale-inline">
+          Scale <span id="scaleVal">3×</span>
+          <input id="scaleSlider" type="range" min="2" max="5" step="1" value="3" aria-label="Scale" />
+        </span>
       </div>
 
-      <div class="label">Coat &amp; Accent</div>
-      <div class="row">
-        <button data-coat="tux" class="coat-btn active">Tux</button>
-        <button data-coat="cream" class="coat-btn">Cream</button>
-        <button data-coat="ginger" class="coat-btn">Ginger</button>
-        <button data-coat="yellow" class="coat-btn">Yellow</button>
-        <button data-coat="white" class="coat-btn">White</button>
-        <button data-coat="mallard" class="coat-btn">Mallard</button>
-        <input id="accentPicker" type="color" value="#f7c927" title="Accent color" aria-label="Accent color" />
+      <div id="animalRow" class="row"></div>
+
+      <div class="builder-grid">
+        <div class="row">
+          <div id="coatRow" class="row"></div>
+          <label class="color-wrap" title="Accent color">
+            <input id="accentPicker" type="color" value="#f7c927" aria-label="Accent color" />
+            <span id="accentHex">#F7C927</span>
+          </label>
+        </div>
+        <button id="addPetBtn" class="primary">+ Add Pet</button>
       </div>
 
-      <div class="label">Scale <span id="scaleVal">3×</span></div>
-      <div class="row">
-        <input id="scaleSlider" type="range" min="2" max="5" step="1" value="3" style="width: 100%" />
+      <!-- Modular Active Pets Roster -->
+      <div class="section">
+        <div class="label-row">
+          <span class="label">Active Pets (<span id="petCount">0</span>)</span>
+          <div class="row" style="gap: 2px;">
+            <button id="petAll" class="ghost">Pet</button>
+            <button id="jumpAll" class="ghost">Jump</button>
+            <button id="sleepAll" class="ghost">Sleep</button>
+            <button id="clearAll" class="ghost">Clear</button>
+          </div>
+        </div>
+        <div id="roster" class="roster"></div>
       </div>
 
-      <div class="code-wrap">
-        <pre id="snippet"></pre>
-        <button id="copyBtn" class="copy-btn">Copy</button>
+      <!-- Live JSX Snippet -->
+      <div class="section">
+        <div class="code-wrap">
+          <pre id="snippet"></pre>
+          <button id="copyBtn" class="copy-btn">Copy</button>
+        </div>
       </div>
 
       <div class="links">
@@ -206,94 +351,217 @@
     </main>
 
     <script type="module">
-      import { createPixPet } from '../dist/index.js'
+      import { ANIMALS, createPixPet } from '../dist/index.js'
 
+      const ANIMAL_LIST = Object.keys(ANIMALS)
+      const animalRow = document.getElementById('animalRow')
+      const coatRow = document.getElementById('coatRow')
+      const addPetBtn = document.getElementById('addPetBtn')
+      const roster = document.getElementById('roster')
+      const petCount = document.getElementById('petCount')
       const stateBadge = document.getElementById('stateBadge')
       const brandDot = document.getElementById('brandDot')
       const accentPicker = document.getElementById('accentPicker')
+      const accentHex = document.getElementById('accentHex')
       const scaleSlider = document.getElementById('scaleSlider')
       const scaleVal = document.getElementById('scaleVal')
       const snippet = document.getElementById('snippet')
       const copyBtn = document.getElementById('copyBtn')
 
-      let currentAccent = '#F7C927'
-      let currentScale = 3
-      let activeAnimal = 'cat'
-      let activeCoat = 'tux'
-
+      let nextId = 1
+      let selectedAnimal = 'cat'
+      let selectedCoat = ANIMALS.cat.defaultCoat
+      let selectedAccent = '#F7C927'
+      let selectedScale = 3
       const pets = []
-      const spawn = (animal, coat, initialX) => {
-        const p = createPixPet({
-          animal,
-          coat,
-          accent: currentAccent,
-          scale: currentScale,
-          initialX: initialX ?? 0.12 + Math.random() * 0.76,
-          onStateChange: (st) => {
-            stateBadge.textContent = st
-          },
+
+      const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1)
+
+      const renderBuilder = () => {
+        animalRow.innerHTML = ''
+        ANIMAL_LIST.forEach((a) => {
+          const btn = document.createElement('button')
+          btn.textContent = capitalize(a)
+          if (a === selectedAnimal) btn.classList.add('active')
+          btn.onclick = () => {
+            selectedAnimal = a
+            selectedCoat = ANIMALS[a].defaultCoat
+            renderBuilder()
+          }
+          animalRow.appendChild(btn)
         })
-        pets.push({ animal, instance: p })
-        activeAnimal = animal
-        activeCoat = coat
-        renderSnippet()
+
+        coatRow.innerHTML = ''
+        Object.keys(ANIMALS[selectedAnimal].coats).forEach((c) => {
+          const btn = document.createElement('button')
+          btn.textContent = capitalize(c)
+          if (c === selectedCoat) btn.classList.add('active')
+          btn.onclick = () => {
+            selectedCoat = c
+            renderBuilder()
+          }
+          coatRow.appendChild(btn)
+        })
       }
 
       const renderSnippet = () => {
-        snippet.textContent =
-          `import { PixPet } from 'pixpet/react'\n\n` +
-          `<PixPet animal="${activeAnimal}" coat="${activeCoat}" accent="${currentAccent}" scale={${currentScale}} />`
+        if (pets.length === 0) {
+          snippet.textContent =
+            `import { PixPet } from 'pixpet/react'\n\n` +
+            `<PixPet\n  animal="${selectedAnimal}"\n  coat="${selectedCoat}"\n  accent="${selectedAccent}"\n  scale={${selectedScale}}\n/>`
+          return
+        }
+        if (pets.length === 1) {
+          const p = pets[0]
+          snippet.textContent =
+            `import { PixPet } from 'pixpet/react'\n\n` +
+            `<PixPet\n  animal="${p.animal}"\n  coat="${p.coat}"\n  accent="${p.accent}"\n  scale={${p.scale}}\n/>`
+          return
+        }
+        const tags = pets
+          .map(
+            (p) =>
+              `<PixPet\n  animal="${p.animal}"\n  coat="${p.coat}"\n  accent="${p.accent}"\n  scale={${p.scale}}\n/>`,
+          )
+          .join('\n')
+        snippet.textContent = `import { PixPet } from 'pixpet/react'\n\n${tags}`
       }
 
-      // Start with one Tuxedo Cat and one Yellow Duck
-      spawn('cat', 'tux', 0.16)
-      spawn('duck', 'yellow', 0.72)
+      const renderRoster = () => {
+        petCount.textContent = String(pets.length)
+        roster.innerHTML = ''
 
-      document.getElementById('spawnCat').onclick = () => {
-        const cats = ['tux', 'cream', 'ginger']
-        spawn('cat', cats[Math.floor(Math.random() * cats.length)])
+        if (pets.length === 0) {
+          const empty = document.createElement('div')
+          empty.className = 'empty'
+          empty.textContent = 'No active pets. Pick an animal above and click + Add Pet.'
+          roster.appendChild(empty)
+          renderSnippet()
+          return
+        }
+
+        pets.forEach((p) => {
+          const row = document.createElement('div')
+          row.className = 'pet-row'
+
+          const meta = document.createElement('div')
+          meta.className = 'pet-meta'
+
+          const dot = document.createElement('span')
+          dot.className = 'dot'
+          dot.style.width = '8px'
+          dot.style.height = '8px'
+          dot.style.background = p.accent
+
+          const name = document.createElement('span')
+          name.className = 'pet-name'
+          name.textContent = `${p.animal}`
+
+          const coatSelect = document.createElement('select')
+          Object.keys(ANIMALS[p.animal].coats).forEach((c) => {
+            const opt = document.createElement('option')
+            opt.value = c
+            opt.textContent = capitalize(c)
+            if (c === p.coat) opt.selected = true
+            coatSelect.appendChild(opt)
+          })
+          coatSelect.onchange = (e) => {
+            p.coat = e.target.value
+            p.instance.update({ coat: p.coat })
+            renderSnippet()
+          }
+
+          const scaleSelect = document.createElement('select')
+          ;[2, 3, 4, 5].forEach((sc) => {
+            const opt = document.createElement('option')
+            opt.value = String(sc)
+            opt.textContent = `${sc}×`
+            if (sc === p.scale) opt.selected = true
+            scaleSelect.appendChild(opt)
+          })
+          scaleSelect.onchange = (e) => {
+            p.scale = Number(e.target.value)
+            p.instance.update({ scale: p.scale })
+            renderSnippet()
+          }
+
+          meta.append(dot, name, coatSelect, scaleSelect)
+
+          const actions = document.createElement('div')
+          actions.className = 'pet-actions'
+
+          const mkBtn = (label, title, fn, cls = '') => {
+            const b = document.createElement('button')
+            b.className = `icon ${cls}`
+            b.textContent = label
+            b.title = title
+            b.onclick = fn
+            return b
+          }
+
+          actions.append(
+            mkBtn('♥', 'Pet', () => p.instance.pet()),
+            mkBtn('↑', 'Jump', () => p.instance.jump()),
+            mkBtn('z', 'Sleep', () => p.instance.sleep()),
+            mkBtn('×', 'Remove', () => {
+              p.instance.destroy()
+              const i = pets.findIndex((item) => item.id === p.id)
+              if (i >= 0) pets.splice(i, 1)
+              renderRoster()
+            }, 'del'),
+          )
+
+          row.append(meta, actions)
+          roster.appendChild(row)
+        })
+
+        renderSnippet()
       }
-      document.getElementById('spawnDuck').onclick = () => {
-        const ducks = ['yellow', 'white', 'mallard']
-        spawn('duck', ducks[Math.floor(Math.random() * ducks.length)])
+
+      const spawnPet = (animal, coat, accent, scale, initialX) => {
+        const instance = createPixPet({
+          animal,
+          coat,
+          accent,
+          scale,
+          initialX: initialX ?? 0.1 + Math.random() * 0.78,
+          onStateChange: (st) => {
+            stateBadge.textContent = `${animal}: ${st}`
+          },
+        })
+        pets.push({ id: nextId++, animal, coat, accent, scale, instance })
+        renderRoster()
       }
+
+      // Default lively showcase: Cat + Duck + Frog
+      spawnPet('cat', 'tux', '#F7C927', 3, 0.14)
+      spawnPet('duck', 'yellow', '#F7C927', 3, 0.5)
+      spawnPet('frog', 'green', '#F7C927', 3, 0.78)
+
+      renderBuilder()
+
+      addPetBtn.onclick = () => {
+        spawnPet(selectedAnimal, selectedCoat, selectedAccent, selectedScale)
+      }
+
+      accentPicker.oninput = (e) => {
+        selectedAccent = e.target.value.toUpperCase()
+        accentHex.textContent = selectedAccent
+        brandDot.style.background = selectedAccent
+        stateBadge.style.color = selectedAccent
+      }
+
+      scaleSlider.oninput = (e) => {
+        selectedScale = Number(e.target.value)
+        scaleVal.textContent = `${selectedScale}×`
+      }
+
       document.getElementById('petAll').onclick = () => pets.forEach((p) => p.instance.pet())
       document.getElementById('jumpAll').onclick = () => pets.forEach((p) => p.instance.jump())
       document.getElementById('sleepAll').onclick = () => pets.forEach((p) => p.instance.sleep())
       document.getElementById('clearAll').onclick = () => {
         while (pets.length) pets.pop().instance.destroy()
-      }
-
-      document.querySelectorAll('.coat-btn').forEach((btn) => {
-        btn.onclick = () => {
-          const coat = btn.dataset.coat
-          const isDuck = ['yellow', 'white', 'mallard'].includes(coat)
-          document.querySelectorAll('.coat-btn').forEach((b) => b.classList.remove('active'))
-          btn.classList.add('active')
-          activeCoat = coat
-          activeAnimal = isDuck ? 'duck' : 'cat'
-          pets.forEach((p) => {
-            if ((isDuck && p.animal === 'duck') || (!isDuck && p.animal === 'cat')) {
-              p.instance.update({ coat })
-            }
-          })
-          renderSnippet()
-        }
-      })
-
-      accentPicker.oninput = (e) => {
-        currentAccent = e.target.value.toUpperCase()
-        brandDot.style.background = currentAccent
-        stateBadge.style.color = currentAccent
-        pets.forEach((p) => p.instance.update({ accent: currentAccent }))
-        renderSnippet()
-      }
-
-      scaleSlider.oninput = (e) => {
-        currentScale = Number(e.target.value)
-        scaleVal.textContent = `${currentScale}×`
-        pets.forEach((p) => p.instance.update({ scale: currentScale }))
-        renderSnippet()
+        renderRoster()
       }
 
       copyBtn.onclick = async () => {

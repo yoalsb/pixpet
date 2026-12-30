@@ -1,4 +1,4 @@
-export type PetAnimal = 'cat' | 'duck'
+export type PetAnimal = 'cat' | 'duck' | 'dog' | 'fox' | 'bunny' | 'frog'
 
 export type PetState = 'walk' | 'sit' | 'sleep' | 'jump' | 'pet' | 'carried' | 'falling'
 
@@ -20,7 +20,7 @@ export interface AnimalSpriteSet {
   /** True if collar & dark-coat eyes should adopt the user's accent color */
   accentCoats?: string[]
   accentCollar?: boolean
-  /** Pivot distance upward from bottom edge while dangling/carried (in unscaled pixels before PX factor) */
+  /** Pivot distance upward from bottom edge while dangling/carried (in unscaled pixels before scale/3 factor) */
   carryPivotY: number
   sprites: {
     walk: [string[], string[]]
@@ -36,7 +36,7 @@ export interface AnimalSpriteSet {
 export interface PixPetOptions {
   /** Which animal mascot to render. Defaults to `'cat'`. */
   animal?: PetAnimal
-  /** Coat preset key for the selected animal (e.g. `'tux' | 'cream' | 'ginger'` or `'yellow' | 'white' | 'mallard'`). */
+  /** Coat preset key for the selected animal. */
   coat?: string
   /** Accent hex color used for hearts, sparkles, and optional collar/eyes. Defaults to `'#F7C927'`. */
   accent?: string
@@ -62,7 +62,14 @@ export interface PixPetOptions {
 
 export interface PixPetInstance {
   /** Update appearance or behavior options live without recreating the pet. */
-  update: (next: Partial<Pick<PixPetOptions, 'animal' | 'coat' | 'accent' | 'scale' | 'speed' | 'draggable' | 'sleepAfter'>>) => void
+  update: (
+    next: Partial<
+      Pick<
+        PixPetOptions,
+        'animal' | 'coat' | 'accent' | 'scale' | 'speed' | 'draggable' | 'sleepAfter'
+      >
+    >,
+  ) => void
   /** Trigger the happy wave / heart particle animation. */
   pet: () => void
   /** Trigger a playful hop. */

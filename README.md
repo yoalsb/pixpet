@@ -63,6 +63,10 @@ pet.destroy()
 | --- | --- |
 | `cat` | `tux` (default), `cream`, `ginger` |
 | `duck` | `yellow` (default), `white`, `mallard` |
+| `dog` | `shiba` (default), `cream`, `black` |
+| `fox` | `red` (default), `arctic`, `fennec` |
+| `bunny` | `white` (default), `brown`, `gray` |
+| `frog` | `green` (default), `mint`, `gold` |
 
 ## Interactions
 
