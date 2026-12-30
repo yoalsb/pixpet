@@ -1,6 +1,8 @@
 # pixpet
 
-![pixpet animated preview](assets/preview.gif)
+[![pixpet animated preview](assets/preview.gif)](https://yoalsb.github.io/pixpet/)
+
+**[Try the live interactive playground →](https://yoalsb.github.io/pixpet/)**
 
 Zero-dependency interactive pixel-art pet mascots for **React** and **vanilla JS** websites.
 

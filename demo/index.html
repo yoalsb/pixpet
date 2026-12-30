@@ -2,8 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pixpet demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0B0B" />
+    <title>pixpet · interactive playground</title>
     <style>
       * { box-sizing: border-box; }
       body {
@@ -11,49 +12,163 @@
         min-height: 100dvh;
         background: #0b0b0b;
         color: #f2f2f0;
-        font-family: system-ui, -apple-system, sans-serif;
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 24px;
+        padding: 20px 20px 104px;
       }
       .panel {
         width: 100%;
-        max-width: 420px;
+        max-width: 480px;
         background: #141413;
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 14px;
         padding: 24px;
       }
-      h1 { margin: 0; font-size: 28px; letter-spacing: -0.03em; }
-      p { margin: 8px 0 20px; color: #8c8c88; font-size: 14px; line-height: 1.5; }
-      .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: #f7c927;
+        flex-shrink: 0;
+      }
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+      .state {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        color: #f7c927;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      p.desc {
+        margin: 10px 0 20px;
+        color: #8c8c88;
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+      .label {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        color: #6b6b65;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 14px 0 8px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
       button {
         cursor: pointer;
         border: 1px solid rgba(255, 255, 255, 0.12);
         background: #0b0b0b;
         color: #f2f2f0;
         border-radius: 8px;
-        padding: 8px 12px;
-        font-size: 13px;
+        min-height: 36px;
+        padding: 0 12px;
+        font-size: 12.5px;
+        font-family: inherit;
+        transition: border-color 0.15s, background 0.15s, color 0.15s;
       }
-      button:hover { border-color: rgba(255, 255, 255, 0.3); }
-      button.primary { background: #f7c927; color: #0b0b0b; border-color: #f7c927; font-weight: 600; }
-      code {
-        display: block;
-        margin-top: 16px;
-        padding: 12px;
+      button:hover { border-color: rgba(255, 255, 255, 0.32); }
+      button.primary {
+        background: #f7c927;
+        color: #0b0b0b;
+        border-color: #f7c927;
+        font-weight: 600;
+      }
+      button.active {
+        border-color: #f7c927;
+        color: #f7c927;
+      }
+      input[type="color"] {
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
         border-radius: 8px;
         background: #0b0b0b;
-        font-size: 12px;
-        color: #d6d6d2;
+        padding: 2px;
+        cursor: pointer;
       }
+      input[type="range"] {
+        accent-color: #f7c927;
+        cursor: pointer;
+      }
+      .code-wrap {
+        position: relative;
+        margin-top: 18px;
+      }
+      pre {
+        margin: 0;
+        padding: 14px 64px 14px 14px;
+        border-radius: 10px;
+        background: #0b0b0b;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #d6d6d2;
+        overflow-x: auto;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        min-height: 28px;
+        padding: 0 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10.5px;
+        text-transform: uppercase;
+      }
+      .links {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 16px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        color: #6b6b65;
+      }
+      .links a {
+        color: #8c8c88;
+        text-decoration: none;
+      }
+      .links a:hover { color: #f2f2f0; }
     </style>
   </head>
   <body>
-    <div class="panel">
-      <h1>pixpet</h1>
-      <p>Tap a pet to pat, hold &amp; drag to lift and toss, double-click to jump.</p>
+    <main class="panel">
+      <div class="top">
+        <div class="brand">
+          <span id="brandDot" class="dot"></span>
+          <h1>pixpet</h1>
+        </div>
+        <span id="stateBadge" class="state">walk</span>
+      </div>
+
+      <p class="desc">
+        Tap a pet to pat, hold &amp; drag to lift and toss with gravity, or double-click to jump.
+      </p>
+
+      <div class="label">Spawn</div>
       <div class="row">
         <button id="spawnCat" class="primary">+ Cat</button>
         <button id="spawnDuck">+ Duck</button>
@@ -62,42 +177,133 @@
         <button id="sleepAll">Sleep</button>
         <button id="clearAll">Clear</button>
       </div>
-      <code>npm install pixpet</code>
-    </div>
+
+      <div class="label">Coat &amp; Accent</div>
+      <div class="row">
+        <button data-coat="tux" class="coat-btn active">Tux</button>
+        <button data-coat="cream" class="coat-btn">Cream</button>
+        <button data-coat="ginger" class="coat-btn">Ginger</button>
+        <button data-coat="yellow" class="coat-btn">Yellow</button>
+        <button data-coat="white" class="coat-btn">White</button>
+        <button data-coat="mallard" class="coat-btn">Mallard</button>
+        <input id="accentPicker" type="color" value="#f7c927" title="Accent color" aria-label="Accent color" />
+      </div>
+
+      <div class="label">Scale <span id="scaleVal">3×</span></div>
+      <div class="row">
+        <input id="scaleSlider" type="range" min="2" max="5" step="1" value="3" style="width: 100%" />
+      </div>
+
+      <div class="code-wrap">
+        <pre id="snippet"></pre>
+        <button id="copyBtn" class="copy-btn">Copy</button>
+      </div>
+
+      <div class="links">
+        <a href="https://github.com/yoalsb/pixpet" target="_blank" rel="noreferrer">github.com/yoalsb/pixpet ↗</a>
+        <a href="https://alifbaha.pages.dev" target="_blank" rel="noreferrer">by Alif Baha ↗</a>
+      </div>
+    </main>
 
     <script type="module">
       import { createPixPet } from '../dist/index.js'
 
-      const pets = [
-        createPixPet({ animal: 'cat', coat: 'tux', initialX: 0.18 }),
-        createPixPet({ animal: 'duck', coat: 'yellow', initialX: 0.68 }),
-      ]
-      const catCoats = ['tux', 'cream', 'ginger']
-      const duckCoats = ['yellow', 'white', 'mallard']
+      const stateBadge = document.getElementById('stateBadge')
+      const brandDot = document.getElementById('brandDot')
+      const accentPicker = document.getElementById('accentPicker')
+      const scaleSlider = document.getElementById('scaleSlider')
+      const scaleVal = document.getElementById('scaleVal')
+      const snippet = document.getElementById('snippet')
+      const copyBtn = document.getElementById('copyBtn')
+
+      let currentAccent = '#F7C927'
+      let currentScale = 3
+      let activeAnimal = 'cat'
+      let activeCoat = 'tux'
+
+      const pets = []
+      const spawn = (animal, coat, initialX) => {
+        const p = createPixPet({
+          animal,
+          coat,
+          accent: currentAccent,
+          scale: currentScale,
+          initialX: initialX ?? 0.12 + Math.random() * 0.76,
+          onStateChange: (st) => {
+            stateBadge.textContent = st
+          },
+        })
+        pets.push({ animal, instance: p })
+        activeAnimal = animal
+        activeCoat = coat
+        renderSnippet()
+      }
+
+      const renderSnippet = () => {
+        snippet.textContent =
+          `import { PixPet } from 'pixpet/react'\n\n` +
+          `<PixPet animal="${activeAnimal}" coat="${activeCoat}" accent="${currentAccent}" scale={${currentScale}} />`
+      }
+
+      // Start with one Tuxedo Cat and one Yellow Duck
+      spawn('cat', 'tux', 0.16)
+      spawn('duck', 'yellow', 0.72)
 
       document.getElementById('spawnCat').onclick = () => {
-        pets.push(
-          createPixPet({
-            animal: 'cat',
-            coat: catCoats[Math.floor(Math.random() * catCoats.length)],
-            initialX: 0.1 + Math.random() * 0.75,
-          }),
-        )
+        const cats = ['tux', 'cream', 'ginger']
+        spawn('cat', cats[Math.floor(Math.random() * cats.length)])
       }
       document.getElementById('spawnDuck').onclick = () => {
-        pets.push(
-          createPixPet({
-            animal: 'duck',
-            coat: duckCoats[Math.floor(Math.random() * duckCoats.length)],
-            initialX: 0.1 + Math.random() * 0.75,
-          }),
-        )
+        const ducks = ['yellow', 'white', 'mallard']
+        spawn('duck', ducks[Math.floor(Math.random() * ducks.length)])
       }
-      document.getElementById('petAll').onclick = () => pets.forEach((p) => p.pet())
-      document.getElementById('jumpAll').onclick = () => pets.forEach((p) => p.jump())
-      document.getElementById('sleepAll').onclick = () => pets.forEach((p) => p.sleep())
+      document.getElementById('petAll').onclick = () => pets.forEach((p) => p.instance.pet())
+      document.getElementById('jumpAll').onclick = () => pets.forEach((p) => p.instance.jump())
+      document.getElementById('sleepAll').onclick = () => pets.forEach((p) => p.instance.sleep())
       document.getElementById('clearAll').onclick = () => {
-        while (pets.length) pets.pop().destroy()
+        while (pets.length) pets.pop().instance.destroy()
+      }
+
+      document.querySelectorAll('.coat-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const coat = btn.dataset.coat
+          const isDuck = ['yellow', 'white', 'mallard'].includes(coat)
+          document.querySelectorAll('.coat-btn').forEach((b) => b.classList.remove('active'))
+          btn.classList.add('active')
+          activeCoat = coat
+          activeAnimal = isDuck ? 'duck' : 'cat'
+          pets.forEach((p) => {
+            if ((isDuck && p.animal === 'duck') || (!isDuck && p.animal === 'cat')) {
+              p.instance.update({ coat })
+            }
+          })
+          renderSnippet()
+        }
+      })
+
+      accentPicker.oninput = (e) => {
+        currentAccent = e.target.value.toUpperCase()
+        brandDot.style.background = currentAccent
+        stateBadge.style.color = currentAccent
+        pets.forEach((p) => p.instance.update({ accent: currentAccent }))
+        renderSnippet()
+      }
+
+      scaleSlider.oninput = (e) => {
+        currentScale = Number(e.target.value)
+        scaleVal.textContent = `${currentScale}×`
+        pets.forEach((p) => p.instance.update({ scale: currentScale }))
+        renderSnippet()
+      }
+
+      copyBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(snippet.textContent)
+          copyBtn.textContent = 'Copied'
+          setTimeout(() => { copyBtn.textContent = 'Copy' }, 1400)
+        } catch {
+          copyBtn.textContent = 'Error'
+        }
       }
     </script>
   </body>
