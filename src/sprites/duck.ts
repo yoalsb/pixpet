@@ -5,6 +5,9 @@ export const DUCK_SPRITES: AnimalSpriteSet = {
   id: 'duck',
   defaultCoat: 'yellow',
   locomotion: 'waddle',
+  interaction: 'musical',
+  category: 'birds',
+  speedMultiplier: 1,
   carryPivotY: 36,
   coats: {
     yellow: {

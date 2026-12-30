@@ -1,6 +1,59 @@
-export type PetAnimal = 'cat' | 'duck' | 'dog' | 'fox' | 'bunny' | 'frog'
+export type PetAnimal =
+  | 'cat'
+  | 'duck'
+  | 'dog'
+  | 'fox'
+  | 'bunny'
+  | 'frog'
+  | 'pig'
+  | 'sheep'
+  | 'cow'
+  | 'hamster'
+  | 'capybara'
+  | 'bear'
+  | 'panda'
+  | 'raccoon'
+  | 'squirrel'
+  | 'hedgehog'
+  | 'lion'
+  | 'tiger'
+  | 'elephant'
+  | 'wolf'
+  | 'koala'
+  | 'penguin'
+  | 'chicken'
+  | 'owl'
+  | 'bat'
+  | 'bee'
+  | 'turtle'
+  | 'snake'
+  | 'crab'
+  | 'axolotl'
+  | 'octopus'
 
-export type PetLocomotion = 'prowl' | 'trot' | 'waddle' | 'hop' | 'leap'
+export type PetCategory = 'pets' | 'wild' | 'birds' | 'critters'
+
+export type PetLocomotion =
+  | 'prowl'
+  | 'trot'
+  | 'waddle'
+  | 'hop'
+  | 'leap'
+  | 'plod'
+  | 'flutter'
+  | 'slither'
+  | 'scuttle'
+  | 'float'
+
+export type PetInteraction =
+  | 'affection'
+  | 'musical'
+  | 'zoomies'
+  | 'hide'
+  | 'splash'
+  | 'flutter'
+  | 'stomp'
+  | 'spin'
 
 export type PetState = 'walk' | 'sit' | 'sleep' | 'jump' | 'pet' | 'carried' | 'falling'
 
@@ -20,6 +73,14 @@ export interface AnimalSpriteSet {
   defaultCoat: string
   /** Signature movement style for this species */
   locomotion: PetLocomotion
+  /** Signature reaction when tapped or interacted with */
+  interaction: PetInteraction
+  /** Grouping used in docs and playground filters */
+  category?: PetCategory
+  /** Optional relative speed factor applied on top of base speed */
+  speedMultiplier?: number
+  /** Resting hover altitude in px for flyers/floaters */
+  hoverHeight?: number
   coats: Record<string, CoatPalette>
   /** True if collar & dark-coat eyes should adopt the user's accent color */
   accentCoats?: string[]
@@ -74,9 +135,9 @@ export interface PixPetInstance {
       >
     >,
   ) => void
-  /** Trigger the happy wave / heart particle animation. */
+  /** Trigger the species-specific happy interaction animation. */
   pet: () => void
-  /** Trigger a playful hop. */
+  /** Trigger a species-specific hop / flip / swoop. */
   jump: () => void
   /** Force the pet to sleep immediately. */
   sleep: () => void

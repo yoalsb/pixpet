@@ -57,30 +57,31 @@ pet.update({ animal: 'duck', coat: 'mallard' })
 pet.destroy()
 ```
 
-## Animals & Coats
+## Animals (31 Species · 10 Locomotions · 8 Interactions)
 
-| Animal | Coats |
+| Category | Animals (`locomotion · interaction`) |
 | --- | --- |
-| `cat` | `tux` (default), `cream`, `ginger` |
-| `duck` | `yellow` (default), `white`, `mallard` |
-| `dog` | `shiba` (default), `cream`, `black` |
-| `fox` | `red` (default), `arctic`, `fennec` |
-| `bunny` | `white` (default), `brown`, `gray` |
-| `frog` | `green` (default), `mint`, `gold` |
+| **Pets (7)** | `cat` (`prowl · affection`), `dog` (`trot · affection`), `bunny` (`hop · affection`), `hamster` (`trot · zoomies`), `pig` (`waddle · spin`), `sheep` (`waddle · affection`), `cow` (`plod · affection`) |
+| **Wild (12)** | `fox` (`prowl · zoomies`), `wolf` (`prowl · musical`), `bear` (`plod · stomp`), `panda` (`waddle · spin`), `capybara` (`waddle · affection`), `raccoon` (`prowl · zoomies`), `squirrel` (`hop · zoomies`), `hedgehog` (`waddle · hide`), `lion` (`prowl · stomp`), `tiger` (`prowl · stomp`), `elephant` (`plod · splash`), `koala` (`waddle · affection`) |
+| **Birds (5)** | `duck` (`waddle · musical`), `penguin` (`waddle · musical`), `chicken` (`waddle · musical`), `owl` (`flutter · musical`), `bat` (`flutter · flutter`) |
+| **Critters (7)** | `frog` (`leap · musical`), `bee` (`flutter · flutter`), `turtle` (`plod · hide`), `snake` (`slither · zoomies`), `crab` (`scuttle · hide`), `axolotl` (`slither · splash`), `octopus` (`float · splash`) |
 
-## Interactions
+Each species comes with **3 distinct coat presets** (e.g. `cat`: `tux`, `cream`, `ginger`; `crab`: `coral`, `amber`, `blue`; `octopus`: `berry`, `ocean`, `mango`).
 
+## Locomotion & Interactions
+
+- **10 locomotion styles**: `prowl`, `trot`, `waddle`, `hop`, `leap`, `plod` (dusty stomp), `flutter` (hovering wingbeats), `slither`, `scuttle` (rapid sideways scurry), and `float` (underwater drift with bubbles).
+- **8 tap interactions**: `affection` (hearts & sparkles), `musical` (`♪` notes), `zoomies` (turbo sprint dash), `hide` (shell/ball curl), `splash` (water droplets & bubbles), `flutter` (rising flap loop), `stomp` (heavy hop + impact burst), and `spin` (360° barrel roll).
 - **Hold & drag** (mouse or touch): lift the pet up with dangling limbs & velocity sway.
-- **Release**: drops with gravity, soft bounce off screen edges, and landing squash.
-- **Tap / click**: happy animation + floating hearts and sparkles.
-- **Double-click**: playful hop.
+- **Release**: species-aware gravity (flyers glide down, floaters drift, heavy animals thud with dust).
+- **Double-click**: species-tuned jump, super leap, shell bonk, or 360° flip.
 - **Idle**: curls up to sleep with floating `z Z z` after `sleepAfter` seconds.
 
 ## Options / Props
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `animal` | `'cat' \| 'duck'` | `'cat'` | Which mascot to render |
+| `animal` | `PetAnimal` (31 species) | `'cat'` | Which mascot to render |
 | `coat` | `string` | animal default | Coat color preset |
 | `accent` | `string` | `'#F7C927'` | Color for hearts, sparkles, and tuxedo cat collar/eyes |
 | `scale` | `number` | `3` | Integer pixel scale (`3` = `66×48px`) |

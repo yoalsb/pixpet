@@ -5,6 +5,9 @@ export const FROG_SPRITES: AnimalSpriteSet = {
   id: 'frog',
   defaultCoat: 'green',
   locomotion: 'leap',
+  interaction: 'musical',
+  category: 'critters',
+  speedMultiplier: 1,
   carryPivotY: 32,
   coats: {
     green: {

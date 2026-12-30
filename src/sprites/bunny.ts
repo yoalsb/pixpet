@@ -5,6 +5,9 @@ export const BUNNY_SPRITES: AnimalSpriteSet = {
   id: 'bunny',
   defaultCoat: 'white',
   locomotion: 'hop',
+  interaction: 'affection',
+  category: 'pets',
+  speedMultiplier: 1,
   accentCollar: true,
   carryPivotY: 38,
   coats: {

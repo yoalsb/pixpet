@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0B0B0B" />
-    <title>pixpet · interactive playground</title>
+    <title>pixpet · interactive playground (31 animals)</title>
     <style>
       * { box-sizing: border-box; }
       body {
@@ -16,11 +16,11 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 24px 16px 118px;
+        padding: 24px 16px 128px;
       }
       .panel {
         width: 100%;
-        max-width: 540px;
+        max-width: 560px;
         background: #141413;
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 16px;
@@ -58,21 +58,23 @@
         letter-spacing: 0.06em;
       }
       p.desc {
-        margin: 8px 0 18px;
+        margin: 8px 0 16px;
         color: #8c8c88;
         font-size: 13px;
         line-height: 1.5;
       }
       .section {
         border-top: 1px solid rgba(255, 255, 255, 0.07);
-        padding-top: 16px;
-        margin-top: 16px;
+        padding-top: 15px;
+        margin-top: 15px;
       }
       .label-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 10px;
+        gap: 8px;
+        margin-bottom: 9px;
+        flex-wrap: wrap;
       }
       .label {
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -81,18 +83,71 @@
         text-transform: uppercase;
         letter-spacing: 0.07em;
       }
+      .trait-pill {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10.5px;
+        color: #a8a8a2;
+        background: #0b0b0b;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        padding: 3px 9px;
+      }
       .row {
         display: flex;
         flex-wrap: wrap;
-        gap: 7px;
+        gap: 6px;
         align-items: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-bottom: 9px;
+      }
+      .tab {
+        min-height: 26px;
+        padding: 0 9px;
+        border-radius: 999px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10.5px;
+        color: #8c8c88;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .tab.active {
+        color: #0b0b0b;
+        background: #f2f2f0;
+        border-color: #f2f2f0;
+        font-weight: 600;
+      }
+      .animal-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        max-height: 118px;
+        overflow-y: auto;
+        padding: 2px 4px 2px 0;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+      }
+      .animal-grid::-webkit-scrollbar,
+      .roster::-webkit-scrollbar,
+      pre::-webkit-scrollbar { width: 6px; height: 6px; }
+      .animal-grid::-webkit-scrollbar-track,
+      .roster::-webkit-scrollbar-track,
+      pre::-webkit-scrollbar-track { background: transparent; }
+      .animal-grid::-webkit-scrollbar-thumb,
+      .roster::-webkit-scrollbar-thumb,
+      pre::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
       }
       .builder-grid {
         display: grid;
         grid-template-columns: 1fr auto;
         gap: 10px;
         align-items: center;
-        margin-top: 10px;
+        margin-top: 11px;
       }
       button, select {
         cursor: pointer;
@@ -100,9 +155,9 @@
         background: #0b0b0b;
         color: #f2f2f0;
         border-radius: 8px;
-        min-height: 34px;
-        padding: 0 11px;
-        font-size: 12.5px;
+        min-height: 32px;
+        padding: 0 10px;
+        font-size: 12px;
         font-family: inherit;
         transition: border-color 0.15s, background 0.15s, color 0.15s;
       }
@@ -113,6 +168,7 @@
         border-color: #f7c927;
         font-weight: 600;
         padding: 0 14px;
+        min-height: 34px;
       }
       button.primary:hover { opacity: 0.92; }
       button.active {
@@ -124,16 +180,16 @@
         background: transparent;
         border-color: transparent;
         color: #8c8c88;
-        min-height: 28px;
-        padding: 0 8px;
+        min-height: 26px;
+        padding: 0 7px;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 11px;
+        font-size: 10.5px;
         text-transform: uppercase;
       }
       button.ghost:hover { color: #f2f2f0; border-color: transparent; }
       button.icon {
-        min-height: 30px;
-        min-width: 30px;
+        min-height: 29px;
+        min-width: 29px;
         padding: 0;
         display: inline-flex;
         align-items: center;
@@ -150,15 +206,15 @@
         background: #0b0b0b;
         border-radius: 8px;
         padding: 0 8px 0 4px;
-        height: 34px;
+        height: 32px;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
         font-size: 11px;
         color: #a8a8a4;
         cursor: pointer;
       }
       input[type="color"] {
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
         border: 0;
         border-radius: 5px;
         background: transparent;
@@ -176,7 +232,7 @@
         color: #a8a8a4;
       }
       input[type="range"] {
-        width: 84px;
+        width: 80px;
         accent-color: #f7c927;
         cursor: pointer;
       }
@@ -184,17 +240,11 @@
         display: flex;
         flex-direction: column;
         gap: 8px;
-        max-height: 184px;
+        max-height: 176px;
         overflow-y: auto;
         padding-right: 2px;
         scrollbar-width: thin;
         scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
-      }
-      .roster::-webkit-scrollbar, pre::-webkit-scrollbar { width: 6px; height: 6px; }
-      .roster::-webkit-scrollbar-track, pre::-webkit-scrollbar-track { background: transparent; }
-      .roster::-webkit-scrollbar-thumb, pre::-webkit-scrollbar-thumb {
-        background: rgba(255, 255, 255, 0.16);
-        border-radius: 999px;
       }
       .pet-row {
         display: flex;
@@ -211,6 +261,7 @@
         align-items: center;
         gap: 8px;
         min-width: 0;
+        flex-wrap: wrap;
       }
       .pet-name {
         font-size: 13px;
@@ -218,8 +269,13 @@
         text-transform: capitalize;
         white-space: nowrap;
       }
+      .pet-trait {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10px;
+        color: #6b6b65;
+      }
       .pet-row select {
-        min-height: 30px;
+        min-height: 28px;
         font-size: 11.5px;
         padding: 0 7px;
         text-transform: capitalize;
@@ -239,12 +295,10 @@
         border: 1px dashed rgba(255, 255, 255, 0.1);
         border-radius: 10px;
       }
-      .code-wrap {
-        position: relative;
-      }
+      .code-wrap { position: relative; }
       pre {
         margin: 0;
-        padding: 13px 62px 13px 14px;
+        padding: 12px 62px 12px 13px;
         border-radius: 10px;
         background: #0b0b0b;
         border: 1px solid rgba(255, 255, 255, 0.07);
@@ -280,7 +334,7 @@
       }
       .links a:hover { color: #f2f2f0; }
       @media (max-width: 480px) {
-        .panel { padding: 18px; }
+        .panel { padding: 17px; }
         .builder-grid { grid-template-columns: 1fr; }
         .pet-row { flex-wrap: wrap; }
       }
@@ -297,19 +351,23 @@
       </div>
 
       <p class="desc">
-        Tap a pet to pat, hold &amp; drag to lift and toss, or double-click to jump. Customize each spawned pet individually below.
+        31 pixel-art animals with 10 locomotion styles and 8 tap interactions. Tap a pet, hold &amp; drag to toss, or double-click to jump.
       </p>
 
       <!-- Add New Pet Composer -->
       <div class="label-row">
-        <span class="label">Add Pet</span>
+        <div class="row" style="gap: 8px;">
+          <span class="label">Add Pet</span>
+          <span id="traitPill" class="trait-pill">prowl · affection</span>
+        </div>
         <span class="scale-inline">
           Scale <span id="scaleVal">3×</span>
           <input id="scaleSlider" type="range" min="2" max="5" step="1" value="3" aria-label="Scale" />
         </span>
       </div>
 
-      <div id="animalRow" class="row"></div>
+      <div id="categoryTabs" class="tabs"></div>
+      <div id="animalRow" class="animal-grid"></div>
 
       <div class="builder-grid">
         <div class="row">
@@ -319,7 +377,10 @@
             <span id="accentHex">#F7C927</span>
           </label>
         </div>
-        <button id="addPetBtn" class="primary">+ Add Pet</button>
+        <div class="row" style="gap: 6px; flex-wrap: nowrap;">
+          <button id="randomPetBtn" title="Spawn random animal">Random</button>
+          <button id="addPetBtn" class="primary">+ Add Pet</button>
+        </div>
       </div>
 
       <!-- Modular Active Pets Roster -->
@@ -327,7 +388,7 @@
         <div class="label-row">
           <span class="label">Active Pets (<span id="petCount">0</span>)</span>
           <div class="row" style="gap: 2px;">
-            <button id="petAll" class="ghost">Pet</button>
+            <button id="petAll" class="ghost">Interact</button>
             <button id="jumpAll" class="ghost">Jump</button>
             <button id="sleepAll" class="ghost">Sleep</button>
             <button id="clearAll" class="ghost">Clear</button>
@@ -354,9 +415,20 @@
       import { ANIMALS, createPixPet } from '../dist/index.js'
 
       const ANIMAL_LIST = Object.keys(ANIMALS)
+      const CATEGORIES = [
+        { id: 'all', label: 'All' },
+        { id: 'pets', label: 'Pets' },
+        { id: 'wild', label: 'Wild' },
+        { id: 'birds', label: 'Birds' },
+        { id: 'critters', label: 'Critters' },
+      ]
+
+      const categoryTabs = document.getElementById('categoryTabs')
       const animalRow = document.getElementById('animalRow')
       const coatRow = document.getElementById('coatRow')
+      const traitPill = document.getElementById('traitPill')
       const addPetBtn = document.getElementById('addPetBtn')
+      const randomPetBtn = document.getElementById('randomPetBtn')
       const roster = document.getElementById('roster')
       const petCount = document.getElementById('petCount')
       const stateBadge = document.getElementById('stateBadge')
@@ -369,6 +441,7 @@
       const copyBtn = document.getElementById('copyBtn')
 
       let nextId = 1
+      let selectedCategory = 'all'
       let selectedAnimal = 'cat'
       let selectedCoat = ANIMALS.cat.defaultCoat
       let selectedAccent = '#F7C927'
@@ -377,9 +450,38 @@
 
       const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 
+      const filteredAnimals = () =>
+        selectedCategory === 'all'
+          ? ANIMAL_LIST
+          : ANIMAL_LIST.filter((a) => (ANIMALS[a].category || 'pets') === selectedCategory)
+
       const renderBuilder = () => {
+        categoryTabs.innerHTML = ''
+        CATEGORIES.forEach((cat) => {
+          const count =
+            cat.id === 'all'
+              ? ANIMAL_LIST.length
+              : ANIMAL_LIST.filter((a) => (ANIMALS[a].category || 'pets') === cat.id).length
+          const tab = document.createElement('button')
+          tab.className = `tab${cat.id === selectedCategory ? ' active' : ''}`
+          tab.textContent = `${cat.label} (${count})`
+          tab.onclick = () => {
+            selectedCategory = cat.id
+            const list = filteredAnimals()
+            if (!list.includes(selectedAnimal) && list.length > 0) {
+              selectedAnimal = list[0]
+              selectedCoat = ANIMALS[selectedAnimal].defaultCoat
+            }
+            renderBuilder()
+          }
+          categoryTabs.appendChild(tab)
+        })
+
+        const spec = ANIMALS[selectedAnimal]
+        traitPill.textContent = `${spec.locomotion} · ${spec.interaction}`
+
         animalRow.innerHTML = ''
-        ANIMAL_LIST.forEach((a) => {
+        filteredAnimals().forEach((a) => {
           const btn = document.createElement('button')
           btn.textContent = capitalize(a)
           if (a === selectedAnimal) btn.classList.add('active')
@@ -392,7 +494,7 @@
         })
 
         coatRow.innerHTML = ''
-        Object.keys(ANIMALS[selectedAnimal].coats).forEach((c) => {
+        Object.keys(spec.coats).forEach((c) => {
           const btn = document.createElement('button')
           btn.textContent = capitalize(c)
           if (c === selectedCoat) btn.classList.add('active')
@@ -411,13 +513,6 @@
             `<PixPet\n  animal="${selectedAnimal}"\n  coat="${selectedCoat}"\n  accent="${selectedAccent}"\n  scale={${selectedScale}}\n/>`
           return
         }
-        if (pets.length === 1) {
-          const p = pets[0]
-          snippet.textContent =
-            `import { PixPet } from 'pixpet/react'\n\n` +
-            `<PixPet\n  animal="${p.animal}"\n  coat="${p.coat}"\n  accent="${p.accent}"\n  scale={${p.scale}}\n/>`
-          return
-        }
         const tags = pets
           .map(
             (p) =>
@@ -434,13 +529,14 @@
         if (pets.length === 0) {
           const empty = document.createElement('div')
           empty.className = 'empty'
-          empty.textContent = 'No active pets. Pick an animal above and click + Add Pet.'
+          empty.textContent = 'No active pets. Pick an animal above or click Random.'
           roster.appendChild(empty)
           renderSnippet()
           return
         }
 
         pets.forEach((p) => {
+          const spec = ANIMALS[p.animal]
           const row = document.createElement('div')
           row.className = 'pet-row'
 
@@ -455,10 +551,10 @@
 
           const name = document.createElement('span')
           name.className = 'pet-name'
-          name.textContent = `${p.animal}`
+          name.textContent = p.animal
 
           const coatSelect = document.createElement('select')
-          Object.keys(ANIMALS[p.animal].coats).forEach((c) => {
+          Object.keys(spec.coats).forEach((c) => {
             const opt = document.createElement('option')
             opt.value = c
             opt.textContent = capitalize(c)
@@ -485,7 +581,11 @@
             renderSnippet()
           }
 
-          meta.append(dot, name, coatSelect, scaleSelect)
+          const trait = document.createElement('span')
+          trait.className = 'pet-trait'
+          trait.textContent = `${spec.locomotion} · ${spec.interaction}`
+
+          meta.append(dot, name, coatSelect, scaleSelect, trait)
 
           const actions = document.createElement('div')
           actions.className = 'pet-actions'
@@ -500,7 +600,7 @@
           }
 
           actions.append(
-            mkBtn('♥', 'Pet', () => p.instance.pet()),
+            mkBtn('✦', `Interact (${spec.interaction})`, () => p.instance.pet()),
             mkBtn('↑', 'Jump', () => p.instance.jump()),
             mkBtn('z', 'Sleep', () => p.instance.sleep()),
             mkBtn('×', 'Remove', () => {
@@ -533,15 +633,27 @@
         renderRoster()
       }
 
-      // Default lively showcase: Cat + Duck + Frog
-      spawnPet('cat', 'tux', '#F7C927', 3, 0.14)
-      spawnPet('duck', 'yellow', '#F7C927', 3, 0.5)
-      spawnPet('frog', 'green', '#F7C927', 3, 0.78)
+      // Showcase 4 distinct locomotion & interaction styles immediately
+      spawnPet('cat', 'tux', '#F7C927', 3, 0.1)
+      spawnPet('capybara', 'cocoa', '#F29224', 3, 0.34)
+      spawnPet('bee', 'honey', '#F7C927', 3, 0.6)
+      spawnPet('crab', 'coral', '#F7C927', 3, 0.82)
 
       renderBuilder()
 
       addPetBtn.onclick = () => {
         spawnPet(selectedAnimal, selectedCoat, selectedAccent, selectedScale)
+      }
+
+      randomPetBtn.onclick = () => {
+        const pool = filteredAnimals()
+        const pick = pool[Math.floor(Math.random() * pool.length)]
+        const coats = Object.keys(ANIMALS[pick].coats)
+        const coat = coats[Math.floor(Math.random() * coats.length)]
+        selectedAnimal = pick
+        selectedCoat = coat
+        renderBuilder()
+        spawnPet(pick, coat, selectedAccent, selectedScale)
       }
 
       accentPicker.oninput = (e) => {

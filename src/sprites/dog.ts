@@ -5,6 +5,9 @@ export const DOG_SPRITES: AnimalSpriteSet = {
   id: 'dog',
   defaultCoat: 'shiba',
   locomotion: 'trot',
+  interaction: 'affection',
+  category: 'pets',
+  speedMultiplier: 1.05,
   accentCollar: true,
   carryPivotY: 38,
   coats: {

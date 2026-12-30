@@ -12,9 +12,10 @@ interface Particle {
   y: number
   vx: number
   vy: number
+  gravity?: number
   life: number
   maxLife: number
-  kind: 'zzz' | 'heart' | 'star' | 'dust'
+  kind: 'zzz' | 'heart' | 'star' | 'dust' | 'note' | 'drop' | 'bubble' | 'burst'
   char?: string
 }
 
@@ -46,8 +47,8 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
     ariaLabel: options.ariaLabel ?? 'Interactive pixel pet',
   }
 
-  const getBoxW = () => Math.max(88, SPRITE_COLS * cfg.scale + 38)
-  const getBoxH = () => Math.max(84, SPRITE_ROWS * cfg.scale + 52)
+  const getBoxW = () => Math.max(92, SPRITE_COLS * cfg.scale + 42)
+  const getBoxH = () => Math.max(102, SPRITE_ROWS * cfg.scale + 62)
   const getGroundY = () => getBoxH() - 6
 
   // Build isolated fixed wrapper + mini canvas + tight hit box
@@ -152,14 +153,27 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
     swayAngle: 0,
     movePhase: 0,
     lastCycleAir: false,
+    stepDustTimer: 0,
+    bubbleTimer: 0,
+    actionKind: null as null | 'zoomies' | 'hide' | 'spin' | 'flutter' | 'stomp',
+    actionDuration: 0,
+    hoverY: 0,
+    lastHitBottom: -1,
     particles: [] as Particle[],
   }
+
+  const getAnimalSet = () => ANIMALS[cfg.animal] ?? ANIMALS.cat
 
   const setMode = (next: PetState) => {
     if (s.mode === next) return
     if (s.mode === 'walk' || next === 'walk') {
       s.movePhase = 0
       s.lastCycleAir = false
+      s.stepDustTimer = 0
+    }
+    if (next !== 'pet') {
+      s.actionKind = null
+      s.actionDuration = 0
     }
     s.mode = next
     options.onStateChange?.(next)
@@ -176,7 +190,7 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
   const spawnParticles = (kind: Particle['kind'], count = 1) => {
     const bw = getBoxW()
     const groundY = getGroundY()
-    const headH = SPRITE_ROWS * cfg.scale * 0.72
+    const headH = SPRITE_ROWS * cfg.scale * 0.72 + s.hoverY
     for (let i = 0; i < count; i++) {
       if (kind === 'zzz') {
         s.particles.push({
@@ -188,6 +202,53 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
           maxLife: 1.4,
           kind: 'zzz',
           char: Math.random() > 0.45 ? 'z' : 'Z',
+        })
+      } else if (kind === 'note') {
+        s.particles.push({
+          x: bw * 0.5 + (Math.random() - 0.5) * 22,
+          y: groundY - headH,
+          vx: (Math.random() - 0.5) * 28,
+          vy: -26 - Math.random() * 18,
+          life: 0,
+          maxLife: 1.05,
+          kind: 'note',
+          char: Math.random() > 0.5 ? '♪' : '♫',
+        })
+      } else if (kind === 'drop') {
+        const ang = -Math.PI * 0.2 - Math.random() * Math.PI * 0.6
+        const spd = 48 + Math.random() * 36
+        s.particles.push({
+          x: bw * 0.5 + s.dir * 6 + (Math.random() - 0.5) * 14,
+          y: groundY - headH * 0.85,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 20,
+          gravity: 220,
+          life: 0,
+          maxLife: 0.75,
+          kind: 'drop',
+        })
+      } else if (kind === 'bubble') {
+        s.particles.push({
+          x: bw * 0.5 + (Math.random() - 0.5) * 26,
+          y: groundY - headH * 0.75,
+          vx: (Math.random() - 0.5) * 18,
+          vy: -18 - Math.random() * 20,
+          life: 0,
+          maxLife: 1.15,
+          kind: 'bubble',
+        })
+      } else if (kind === 'burst') {
+        const ang = -Math.PI * 0.18 - Math.random() * Math.PI * 0.64
+        const spd = 34 + Math.random() * 28
+        s.particles.push({
+          x: bw * 0.5 + (Math.random() - 0.5) * 18,
+          y: groundY - headH,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 0,
+          maxLife: 0.68,
+          kind: 'burst',
+          char: i === 0 ? '!' : '✦',
         })
       } else if (kind === 'heart' || kind === 'star') {
         const ang = -Math.PI * 0.2 - Math.random() * Math.PI * 0.6
@@ -203,12 +264,12 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
         })
       } else {
         s.particles.push({
-          x: bw * 0.5 + (Math.random() - 0.5) * 20,
-          y: groundY - 1,
-          vx: (Math.random() - 0.5) * 42,
-          vy: -8 - Math.random() * 18,
+          x: bw * 0.5 + (Math.random() - 0.5) * 22,
+          y: groundY - s.hoverY - 1,
+          vx: (Math.random() - 0.5) * 46,
+          vy: -8 - Math.random() * 20,
           life: 0,
-          maxLife: 0.42,
+          maxLife: 0.44,
           kind: 'dust',
         })
       }
@@ -216,11 +277,57 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
   }
 
   const triggerPet = () => {
+    const animalSet = getAnimalSet()
+    const interaction = animalSet.interaction
     s.idleTime = 0
     setMode('pet')
-    s.modeTimer = 1.6
-    spawnParticles('heart', 2)
-    spawnParticles('star', 2)
+    s.actionKind = null
+
+    if (interaction === 'musical') {
+      s.modeTimer = 1.65
+      s.actionDuration = 1.65
+      spawnParticles('note', 3)
+      spawnParticles('star', 1)
+    } else if (interaction === 'zoomies') {
+      s.actionKind = 'zoomies'
+      s.modeTimer = 1.55
+      s.actionDuration = 1.55
+      spawnParticles('dust', 4)
+      spawnParticles('star', 2)
+    } else if (interaction === 'hide') {
+      s.actionKind = 'hide'
+      s.modeTimer = 1.25
+      s.actionDuration = 1.25
+      spawnParticles('star', 2)
+      spawnParticles('dust', 2)
+    } else if (interaction === 'splash') {
+      s.modeTimer = 1.55
+      s.actionDuration = 1.55
+      spawnParticles('drop', 6)
+      spawnParticles('bubble', 4)
+    } else if (interaction === 'flutter') {
+      s.actionKind = 'flutter'
+      s.modeTimer = 1.35
+      s.actionDuration = 1.35
+      spawnParticles('star', 4)
+    } else if (interaction === 'stomp') {
+      s.actionKind = 'stomp'
+      s.stepDustTimer = 0
+      s.modeTimer = 1.15
+      s.actionDuration = 1.15
+      spawnParticles('burst', 3)
+    } else if (interaction === 'spin') {
+      s.actionKind = 'spin'
+      s.modeTimer = 0.92
+      s.actionDuration = 0.92
+      spawnParticles('star', 3)
+      spawnParticles('dust', 2)
+    } else {
+      s.modeTimer = 1.6
+      s.actionDuration = 1.6
+      spawnParticles('heart', 2)
+      spawnParticles('star', 2)
+    }
   }
 
   const triggerJump = () => {
@@ -462,8 +569,16 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
       s.modeTimer = 2.2
     }
 
-    const animalSet = ANIMALS[cfg.animal] ?? ANIMALS.cat
+    const animalSet = getAnimalSet()
     const loco = animalSet.locomotion
+    const interaction = animalSet.interaction
+    const speedMult = animalSet.speedMultiplier ?? 1
+    const baseHover =
+      loco === 'flutter'
+        ? animalSet.hoverHeight ?? 24
+        : loco === 'float'
+          ? animalSet.hoverHeight ?? 20
+          : 0
 
     let jumpOffsetY = 0
     let sx = 1
@@ -471,6 +586,7 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
     let angle = 0
     let walkSpriteOverride: string[] | null = null
     let walkFrameRate = 7
+    let targetHover = 0
 
     if (s.mode === 'carried') {
       const targetAngle = Math.max(-0.42, Math.min(0.42, -s.vx * 0.00085))
@@ -481,7 +597,9 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
       s.y = Math.max(0, Math.min(maxY, s.y))
       wrap.style.transform = `translate3d(${s.x.toFixed(1)}px, ${(-s.y).toFixed(1)}px, 0)`
     } else if (s.mode === 'falling') {
-      s.vy -= GRAVITY * dt
+      const gravFactor =
+        loco === 'float' ? 0.28 : loco === 'flutter' ? 0.36 : loco === 'plod' ? 1.32 : 1
+      s.vy -= GRAVITY * gravFactor * dt
       s.y += s.vy * dt
       s.x += s.vx * dt
 
@@ -506,14 +624,79 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
         s.vy = 0
         s.vx = 0
         s.swayAngle = 0
-        s.squashTimer = 0.24
-        setMode('sit')
-        s.modeTimer = 1.9
-        spawnParticles('dust', 5)
+        s.squashTimer = loco === 'plod' ? 0.32 : 0.24
+        setMode(loco === 'flutter' || loco === 'float' ? 'walk' : 'sit')
+        s.modeTimer = loco === 'flutter' || loco === 'float' ? 4.2 : 1.9
+        if (loco === 'plod') {
+          spawnParticles('dust', 8)
+          spawnParticles('burst', 1)
+        } else if (loco !== 'float') {
+          spawnParticles('dust', 5)
+        } else {
+          spawnParticles('bubble', 3)
+        }
       }
       wrap.style.transform = `translate3d(${s.x.toFixed(1)}px, ${(-s.y).toFixed(1)}px, 0)`
+    } else if (s.mode === 'pet') {
+      const progress = s.actionDuration > 0 ? 1 - Math.max(0, s.modeTimer / s.actionDuration) : 0
+      targetHover = baseHover
+      if (s.actionKind === 'zoomies') {
+        const sprint = (window.innerWidth < 640 ? cfg.speed * 0.78 : cfg.speed) * 3.1
+        s.x += s.dir * sprint * dt
+        if (s.x >= rightBound) {
+          s.x = rightBound
+          s.dir = -1
+          spawnParticles('dust', 3)
+        } else if (s.x <= minX) {
+          s.x = minX
+          s.dir = 1
+          spawnParticles('dust', 3)
+        }
+        jumpOffsetY = -Math.abs(Math.sin(progress * Math.PI * 10)) * 7
+        angle = s.dir * 0.08
+        s.stepDustTimer += dt
+        if (s.stepDustTimer >= 0.14) {
+          s.stepDustTimer = 0
+          spawnParticles('dust', 1)
+        }
+        wrap.style.transform = `translate3d(${s.x.toFixed(1)}px, 0, 0)`
+      } else if (s.actionKind === 'hide') {
+        const tuck =
+          progress < 0.16
+            ? progress / 0.16
+            : progress > 0.78
+              ? (1 - progress) / 0.22
+              : 1
+        sx = 1 + tuck * 0.24
+        sy = 1 - tuck * 0.28
+        jumpOffsetY = tuck * 3
+      } else if (s.actionKind === 'spin') {
+        const hop = Math.sin(progress * Math.PI)
+        jumpOffsetY = -hop * 22
+        angle = progress * Math.PI * 2 * s.dir
+      } else if (s.actionKind === 'flutter') {
+        jumpOffsetY = -Math.sin(progress * Math.PI) * 20
+        angle = Math.sin(progress * Math.PI * 6) * 0.14
+      } else if (s.actionKind === 'stomp') {
+        if (progress < 0.45) {
+          const u = progress / 0.45
+          jumpOffsetY = -Math.sin(u * Math.PI) * 18
+          sx = 1 - Math.sin(u * Math.PI) * 0.08
+          sy = 1 + Math.sin(u * Math.PI) * 0.12
+        } else {
+          if (s.stepDustTimer === 0) {
+            s.stepDustTimer = 1
+            spawnParticles('dust', 6)
+          }
+          const u = (progress - 0.45) / 0.55
+          sx = 1 + (1 - u) * 0.22
+          sy = 1 - (1 - u) * 0.2
+        }
+      } else {
+        jumpOffsetY = -Math.abs(Math.sin(progress * Math.PI * 4)) * 4
+      }
     } else if (s.mode === 'walk') {
-      const baseSpeed = window.innerWidth < 640 ? cfg.speed * 0.78 : cfg.speed
+      const baseSpeed = (window.innerWidth < 640 ? cfg.speed * 0.78 : cfg.speed) * speedMult
       s.movePhase += dt
 
       if (loco === 'trot') {
@@ -580,11 +763,53 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
           walkSpriteOverride = animalSet.sprites.sit
         }
         s.lastCycleAir = inAir
+      } else if (loco === 'plod') {
+        s.x += s.dir * baseSpeed * 0.58 * dt
+        const stomp = Math.abs(Math.sin(s.movePhase * 3.8))
+        jumpOffsetY = -stomp * 2.2
+        sx = 1 + (1 - stomp) * 0.05
+        sy = 1 - (1 - stomp) * 0.05
+        walkFrameRate = 3.8
+        s.stepDustTimer += dt
+        if (s.stepDustTimer >= 0.85) {
+          s.stepDustTimer = 0
+          spawnParticles('dust', 1)
+        }
+      } else if (loco === 'flutter') {
+        s.x += s.dir * baseSpeed * 1.18 * dt
+        targetHover = baseHover
+        jumpOffsetY = -Math.sin(s.movePhase * 4.5) * 6.5
+        angle = s.dir * 0.07
+        walkFrameRate = 11
+      } else if (loco === 'slither') {
+        s.x += s.dir * baseSpeed * 0.88 * dt
+        const wave = Math.sin(s.movePhase * 6)
+        sx = 1 + wave * 0.08
+        sy = 1 - wave * 0.06
+        angle = wave * 0.03
+        walkFrameRate = 6.5
+      } else if (loco === 'scuttle') {
+        s.x += s.dir * baseSpeed * 1.28 * dt
+        jumpOffsetY = -Math.abs(Math.sin(s.movePhase * 14)) * 2.2
+        angle = Math.sin(s.movePhase * 14) * 0.05
+        walkFrameRate = 12
+      } else if (loco === 'float') {
+        s.x += s.dir * baseSpeed * 0.72 * dt
+        targetHover = baseHover
+        const drift = Math.sin(s.movePhase * 2.4)
+        jumpOffsetY = -drift * 7.5
+        sy = 1 + drift * 0.06
+        sx = 1 - drift * 0.04
+        walkFrameRate = 3.6
+        s.bubbleTimer += dt
+        if (s.bubbleTimer >= 1.6) {
+          s.bubbleTimer = 0
+          spawnParticles('bubble', 1)
+        }
       } else {
-        // 'prowl': smooth cat glide, slightly quicker agile pace for fox
-        const pace = cfg.animal === 'fox' ? 1.12 : 1
-        s.x += s.dir * baseSpeed * pace * dt
-        if (cfg.animal === 'fox') {
+        // 'prowl': smooth stealthy glide
+        s.x += s.dir * baseSpeed * dt
+        if (speedMult > 1.05) {
           jumpOffsetY = -Math.abs(Math.sin(s.movePhase * 8)) * 1.2
           walkFrameRate = 8
         }
@@ -601,25 +826,41 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
       wrap.style.transform = `translate3d(${s.x.toFixed(1)}px, 0, 0)`
     } else if (s.mode === 'jump') {
       const prev = s.jumpT
-      s.jumpT = Math.min(1, s.jumpT + dt * 1.35)
-      if (s.jumpT < 0.14) {
-        const u = s.jumpT / 0.14
-        sx = 1 + 0.14 * u
-        sy = 1 - 0.14 * u
-      } else if (s.jumpT < 0.78) {
-        const u = (s.jumpT - 0.14) / 0.64
-        jumpOffsetY = -Math.sin(u * Math.PI) * 28
-        const st = Math.cos(u * Math.PI)
-        sx = 1 - Math.abs(st) * 0.1
-        sy = 1 + Math.abs(st) * 0.12
+      const rate = interaction === 'hide' ? 1.7 : loco === 'leap' ? 1.15 : 1.35
+      s.jumpT = Math.min(1, s.jumpT + dt * rate)
+      targetHover = baseHover
+      if (interaction === 'hide') {
+        const tuck = Math.sin(s.jumpT * Math.PI)
+        sx = 1 + 0.22 * tuck
+        sy = 1 - 0.24 * tuck
+        jumpOffsetY = -Math.sin(s.jumpT * Math.PI) * 8
+        if (prev < 0.5 && s.jumpT >= 0.5) spawnParticles('dust', 3)
+      } else if (interaction === 'spin') {
+        jumpOffsetY = -Math.sin(s.jumpT * Math.PI) * 32
+        angle = s.jumpT * Math.PI * 2 * s.dir
+        if (prev < 0.85 && s.jumpT >= 0.85) spawnParticles('dust', 4)
       } else {
-        if (prev < 0.78) spawnParticles('dust', 4)
-        const u = (s.jumpT - 0.78) / 0.22
-        sx = 1 + 0.12 * (1 - u)
-        sy = 1 - 0.12 * (1 - u)
+        const height =
+          loco === 'leap' ? 40 : loco === 'flutter' || loco === 'float' ? 24 : 28
+        if (s.jumpT < 0.14) {
+          const u = s.jumpT / 0.14
+          sx = 1 + 0.14 * u
+          sy = 1 - 0.14 * u
+        } else if (s.jumpT < 0.78) {
+          const u = (s.jumpT - 0.14) / 0.64
+          jumpOffsetY = -Math.sin(u * Math.PI) * height
+          const st = Math.cos(u * Math.PI)
+          sx = 1 - Math.abs(st) * 0.1
+          sy = 1 + Math.abs(st) * 0.12
+        } else {
+          if (prev < 0.78) spawnParticles(loco === 'float' ? 'bubble' : 'dust', 4)
+          const u = (s.jumpT - 0.78) / 0.22
+          sx = 1 + 0.12 * (1 - u)
+          sy = 1 - 0.12 * (1 - u)
+        }
       }
       if (s.jumpT >= 1) {
-        setMode('sit')
+        setMode(loco === 'flutter' || loco === 'float' ? 'walk' : 'sit')
         s.modeTimer = 2.5 + Math.random() * 2
       }
     } else if (s.mode === 'sleep') {
@@ -628,6 +869,14 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
         s.zzzTimer = 0
         spawnParticles('zzz', 1)
       }
+    }
+
+    // Smooth hover altitude transition for flyers & floaters
+    s.hoverY += (targetHover - s.hoverY) * (1 - Math.exp(-6 * dt))
+    const hitBottom = Math.round(Math.max(0, s.hoverY))
+    if (hitBottom !== s.lastHitBottom) {
+      s.lastHitBottom = hitBottom
+      hit.style.bottom = `${hitBottom}px`
     }
 
     if (s.squashTimer > 0 && s.mode === 'sit') {
@@ -647,6 +896,7 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
       s.mode === 'pet' ||
       s.mode === 'carried' ||
       s.mode === 'falling' ||
+      Math.abs(targetHover - s.hoverY) > 0.2 ||
       s.squashTimer > 0 ||
       s.particles.length > 0
     if (!busy && now - lastDraw < 42) return
@@ -679,7 +929,18 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
     } else if (s.mode === 'sleep') {
       sprite = Math.floor(t * 1.3) % 2 === 0 ? animalSet.sprites.sleep[0] : animalSet.sprites.sleep[1]
     } else if (s.mode === 'pet') {
-      sprite = Math.floor(t * 6) % 2 === 0 ? animalSet.sprites.happy[0] : animalSet.sprites.happy[1]
+      if (s.actionKind === 'hide') {
+        sprite = animalSet.sprites.sleep[0]
+      } else if (s.actionKind === 'zoomies') {
+        sprite =
+          Math.floor(t * 14) % 2 === 0 ? animalSet.sprites.walk[0] : animalSet.sprites.walk[1]
+      } else if (s.actionKind === 'flutter') {
+        sprite =
+          Math.floor(t * 14) % 2 === 0 ? animalSet.sprites.walk[0] : animalSet.sprites.walk[1]
+      } else {
+        sprite =
+          Math.floor(t * 6) % 2 === 0 ? animalSet.sprites.happy[0] : animalSet.sprites.happy[1]
+      }
     } else if (s.mode === 'jump') {
       sprite = animalSet.sprites.jump
     } else {
@@ -691,10 +952,12 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
     const groundY = getGroundY()
     ctx.clearRect(0, 0, bw, bh)
 
+    const totalOffsetY = jumpOffsetY - s.hoverY
+
     if (s.y < 14) {
       const liftFade = Math.max(0, 1 - s.y / 14)
-      const sh = Math.max(0.45, 1 + jumpOffsetY / 70)
-      ctx.fillStyle = `rgba(0, 0, 0, ${(0.42 * liftFade).toFixed(3)})`
+      const sh = Math.max(0.32, 1 + totalOffsetY / 78)
+      ctx.fillStyle = `rgba(0, 0, 0, ${(0.42 * liftFade * Math.max(0.4, sh)).toFixed(3)})`
       ctx.beginPath()
       ctx.ellipse(bw * 0.5, groundY + 1, 20 * (cfg.scale / 3) * sh, 3 * sh, 0, 0, Math.PI * 2)
       ctx.fill()
@@ -703,7 +966,7 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
     drawSprite(
       sprite,
       bw * 0.5,
-      groundY + jumpOffsetY + 2,
+      groundY + totalOffsetY + 2,
       drawDir,
       palette,
       sx,
@@ -715,6 +978,7 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
     s.particles = s.particles.filter((p) => {
       p.life += dt
       if (p.life >= p.maxLife) return false
+      if (p.gravity) p.vy += p.gravity * dt
       p.x += p.vx * dt
       p.y += p.vy * dt
       const alpha = 1 - p.life / p.maxLife
@@ -724,6 +988,25 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
         ctx.fillStyle = '#F2F2F0'
         ctx.font = 'bold 11px monospace'
         ctx.fillText(p.char || 'z', p.x, p.y)
+      } else if (p.kind === 'note') {
+        ctx.fillStyle = cfg.accent
+        ctx.font = 'bold 12px sans-serif'
+        ctx.fillText(p.char || '♪', p.x, p.y)
+      } else if (p.kind === 'burst') {
+        ctx.fillStyle = cfg.accent
+        ctx.font = 'bold 13px monospace'
+        ctx.fillText(p.char || '!', p.x, p.y)
+      } else if (p.kind === 'drop') {
+        ctx.fillStyle = '#5CC8F2'
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2)
+        ctx.fill()
+      } else if (p.kind === 'bubble') {
+        ctx.strokeStyle = 'rgba(165, 228, 255, 0.9)'
+        ctx.lineWidth = 1.2
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, 3 + (p.life / p.maxLife) * 1.5, 0, Math.PI * 2)
+        ctx.stroke()
       } else if (p.kind === 'heart' || p.kind === 'star') {
         ctx.fillStyle = cfg.accent
         ctx.font = '11px sans-serif'
