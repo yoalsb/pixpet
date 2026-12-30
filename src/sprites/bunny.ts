@@ -4,6 +4,7 @@ import type { AnimalSpriteSet } from '../types'
 export const BUNNY_SPRITES: AnimalSpriteSet = {
   id: 'bunny',
   defaultCoat: 'white',
+  locomotion: 'hop',
   accentCollar: true,
   carryPivotY: 38,
   coats: {

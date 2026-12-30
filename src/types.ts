@@ -1,5 +1,7 @@
 export type PetAnimal = 'cat' | 'duck' | 'dog' | 'fox' | 'bunny' | 'frog'
 
+export type PetLocomotion = 'prowl' | 'trot' | 'waddle' | 'hop' | 'leap'
+
 export type PetState = 'walk' | 'sit' | 'sleep' | 'jump' | 'pet' | 'carried' | 'falling'
 
 export interface CoatPalette {
@@ -16,6 +18,8 @@ export interface CoatPalette {
 export interface AnimalSpriteSet {
   id: PetAnimal
   defaultCoat: string
+  /** Signature movement style for this species */
+  locomotion: PetLocomotion
   coats: Record<string, CoatPalette>
   /** True if collar & dark-coat eyes should adopt the user's accent color */
   accentCoats?: string[]

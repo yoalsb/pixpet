@@ -150,11 +150,17 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
     squashTimer: 0,
     zzzTimer: 0,
     swayAngle: 0,
+    movePhase: 0,
+    lastCycleAir: false,
     particles: [] as Particle[],
   }
 
   const setMode = (next: PetState) => {
     if (s.mode === next) return
+    if (s.mode === 'walk' || next === 'walk') {
+      s.movePhase = 0
+      s.lastCycleAir = false
+    }
     s.mode = next
     options.onStateChange?.(next)
   }
@@ -456,10 +462,15 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
       s.modeTimer = 2.2
     }
 
+    const animalSet = ANIMALS[cfg.animal] ?? ANIMALS.cat
+    const loco = animalSet.locomotion
+
     let jumpOffsetY = 0
     let sx = 1
     let sy = 1
     let angle = 0
+    let walkSpriteOverride: string[] | null = null
+    let walkFrameRate = 7
 
     if (s.mode === 'carried') {
       const targetAngle = Math.max(-0.42, Math.min(0.42, -s.vx * 0.00085))
@@ -502,8 +513,83 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
       }
       wrap.style.transform = `translate3d(${s.x.toFixed(1)}px, ${(-s.y).toFixed(1)}px, 0)`
     } else if (s.mode === 'walk') {
-      const speed = window.innerWidth < 640 ? cfg.speed * 0.78 : cfg.speed
-      s.x += s.dir * speed * dt
+      const baseSpeed = window.innerWidth < 640 ? cfg.speed * 0.78 : cfg.speed
+      s.movePhase += dt
+
+      if (loco === 'trot') {
+        s.x += s.dir * baseSpeed * 1.15 * dt
+        jumpOffsetY = -Math.abs(Math.sin(s.movePhase * 9.5)) * 3.5
+        angle = s.dir * 0.04
+        walkFrameRate = 9.5
+      } else if (loco === 'waddle') {
+        s.x += s.dir * baseSpeed * 0.72 * dt
+        angle = Math.sin(s.movePhase * 6.5) * 0.11
+        jumpOffsetY = -Math.abs(Math.sin(s.movePhase * 6.5)) * 2.5
+        walkFrameRate = 6
+      } else if (loco === 'hop') {
+        const cycle = 0.78
+        const u = (s.movePhase % cycle) / cycle
+        const inAir = u >= 0.14 && u < 0.64
+        if (u < 0.14) {
+          const p = u / 0.14
+          sx = 1 + 0.12 * p
+          sy = 1 - 0.12 * p
+          walkSpriteOverride = animalSet.sprites.sit
+        } else if (inAir) {
+          const sub = (u - 0.14) / 0.5
+          s.x += s.dir * baseSpeed * 1.9 * dt
+          jumpOffsetY = -Math.sin(sub * Math.PI) * 18
+          const st = Math.cos(sub * Math.PI)
+          sx = 1 - Math.abs(st) * 0.08
+          sy = 1 + Math.abs(st) * 0.1
+          walkSpriteOverride = animalSet.sprites.jump
+        } else if (u < 0.78) {
+          if (s.lastCycleAir) spawnParticles('dust', 2)
+          const p = (u - 0.64) / 0.14
+          sx = 1 + 0.1 * (1 - p)
+          sy = 1 - 0.1 * (1 - p)
+          walkSpriteOverride = animalSet.sprites.sit
+        } else {
+          walkSpriteOverride = animalSet.sprites.sit
+        }
+        s.lastCycleAir = inAir
+      } else if (loco === 'leap') {
+        const cycle = 1.25
+        const u = (s.movePhase % cycle) / cycle
+        const inAir = u >= 0.14 && u < 0.52
+        if (u < 0.14) {
+          const p = u / 0.14
+          sx = 1 + 0.18 * p
+          sy = 1 - 0.18 * p
+          walkSpriteOverride = animalSet.sprites.sit
+        } else if (inAir) {
+          const sub = (u - 0.14) / 0.38
+          s.x += s.dir * baseSpeed * 2.6 * dt
+          jumpOffsetY = -Math.sin(sub * Math.PI) * 32
+          const st = Math.cos(sub * Math.PI)
+          sx = 1 - Math.abs(st) * 0.12
+          sy = 1 + Math.abs(st) * 0.14
+          walkSpriteOverride = animalSet.sprites.jump
+        } else if (u < 0.66) {
+          if (s.lastCycleAir) spawnParticles('dust', 3)
+          const p = (u - 0.52) / 0.14
+          sx = 1 + 0.16 * (1 - p)
+          sy = 1 - 0.16 * (1 - p)
+          walkSpriteOverride = animalSet.sprites.sit
+        } else {
+          walkSpriteOverride = animalSet.sprites.sit
+        }
+        s.lastCycleAir = inAir
+      } else {
+        // 'prowl': smooth cat glide, slightly quicker agile pace for fox
+        const pace = cfg.animal === 'fox' ? 1.12 : 1
+        s.x += s.dir * baseSpeed * pace * dt
+        if (cfg.animal === 'fox') {
+          jumpOffsetY = -Math.abs(Math.sin(s.movePhase * 8)) * 1.2
+          walkFrameRate = 8
+        }
+      }
+
       if (s.x >= rightBound) {
         s.x = rightBound
         s.dir = -1
@@ -556,6 +642,7 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
     }
 
     const busy =
+      (s.mode === 'walk' && loco !== 'prowl') ||
       s.mode === 'jump' ||
       s.mode === 'pet' ||
       s.mode === 'carried' ||
@@ -566,7 +653,6 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
     lastDraw = now
 
     const t = now / 1000
-    const animalSet = ANIMALS[cfg.animal] ?? ANIMALS.cat
     const coatKey = cfg.coat && animalSet.coats[cfg.coat] ? cfg.coat : animalSet.defaultCoat
     const baseCoat = animalSet.coats[coatKey]
     const useAccentEyes = Boolean(animalSet.accentCoats?.includes(coatKey))
@@ -585,7 +671,11 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
       drawDir = 1
       pivotFromBottom = (animalSet.carryPivotY / 3) * cfg.scale
     } else if (s.mode === 'walk') {
-      sprite = Math.floor(t * 7) % 2 === 0 ? animalSet.sprites.walk[0] : animalSet.sprites.walk[1]
+      sprite =
+        walkSpriteOverride ??
+        (Math.floor(s.movePhase * walkFrameRate) % 2 === 0
+          ? animalSet.sprites.walk[0]
+          : animalSet.sprites.walk[1])
     } else if (s.mode === 'sleep') {
       sprite = Math.floor(t * 1.3) % 2 === 0 ? animalSet.sprites.sleep[0] : animalSet.sprites.sleep[1]
     } else if (s.mode === 'pet') {
@@ -657,6 +747,8 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
       if (next.animal) {
         cfg.animal = next.animal
         wrap.setAttribute('data-pixpet', next.animal)
+        s.movePhase = 0
+        s.lastCycleAir = false
       }
       if (next.coat !== undefined) cfg.coat = next.coat
       if (next.accent !== undefined) cfg.accent = next.accent
