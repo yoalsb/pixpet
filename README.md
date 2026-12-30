@@ -1,5 +1,7 @@
 # pixpet
 
+![pixpet animated preview](assets/preview.gif)
+
 Zero-dependency interactive pixel-art pet mascots for **React** and **vanilla JS** websites.
 
 Built with crisp 22×16 canvas sprites, hold-to-lift dragging with pendulum sway, gravity drop & wall bounce, tap-to-pet sparkles, double-click jump, auto-sleep, and `prefers-reduced-motion` support. No external images, no GIFs, no runtime dependencies.
