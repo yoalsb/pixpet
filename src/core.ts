@@ -700,10 +700,27 @@ export function createPixPet(options: PixPetOptions = {}): PixPetInstance {
       s.movePhase += dt
 
       if (loco === 'trot') {
-        s.x += s.dir * baseSpeed * 1.15 * dt
-        jumpOffsetY = -Math.abs(Math.sin(s.movePhase * 9.5)) * 3.5
-        angle = s.dir * 0.04
-        walkFrameRate = 9.5
+        if (cfg.animal === 'sheep') {
+          // Gentle fluffy meadow amble
+          s.x += s.dir * baseSpeed * 0.85 * dt
+          const step = Math.abs(Math.sin(s.movePhase * 4.8))
+          jumpOffsetY = -step * 1.4
+          sx = 1 + (1 - step) * 0.03
+          sy = 1 - (1 - step) * 0.03
+          angle = Math.sin(s.movePhase * 4.8) * 0.025
+          walkFrameRate = 4.8
+        } else if (cfg.animal === 'pig') {
+          // Short cheerful piglet trot
+          s.x += s.dir * baseSpeed * 0.96 * dt
+          jumpOffsetY = -Math.abs(Math.sin(s.movePhase * 6.8)) * 2.0
+          angle = s.dir * 0.02
+          walkFrameRate = 6.8
+        } else {
+          s.x += s.dir * baseSpeed * 1.15 * dt
+          jumpOffsetY = -Math.abs(Math.sin(s.movePhase * 9.5)) * 3.5
+          angle = s.dir * 0.04
+          walkFrameRate = 9.5
+        }
       } else if (loco === 'waddle') {
         s.x += s.dir * baseSpeed * 0.76 * dt
         angle = Math.sin(s.movePhase * 6.8) * 0.12
